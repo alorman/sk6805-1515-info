@@ -8,9 +8,9 @@ I've seen at least [Normand LED](http://www.normandled.com/upload/201903/SK6805-
 The chips themselves, as well as being TINY, seem to be marked slightly differently in each production batch. 
 The data sheet illustration doesn't quite match most of the ones I've seen. See highlights below:
 
-![](images/package1.JPG)
+![](images/package-1.JPG)
 and
-![](images/package2.JPG)
+![](images/package-2.JPG)
 
 I've had boards assembled to test this **the arrow is pointing towards the VDD pin**, regardless of it the spacing.
 
