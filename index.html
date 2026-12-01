@@ -17,23 +17,21 @@
 <link rel="stylesheet" href="https://alorman.github.io/dev-site/assets/site.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  /* Page-specific additions on top of the shared site.css */
-  h3.section { text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .8em; }
-  .text code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; background: #f3f3f3; padding: .1em .35em; }
-  .formula { font-size: 24px; font-weight: 500; letter-spacing: .04em; text-align: center; margin: 1.4em 0; padding: .8em 0; border-top: 1px solid #000; border-bottom: 1px solid #000; }
-  .downloads { padding-left: 1.2em; }
-  details.data { border-top: 1px solid #ddd; }
-  details.data:last-of-type { border-bottom: 1px solid #ddd; }
-  details.data summary { cursor: pointer; padding: 12px 0; font-weight: 500; letter-spacing: .04em; list-style-position: inside; }
-  details.data summary .ramp { display: inline-block; width: 120px; height: 12px; margin: 0 12px 0 6px; vertical-align: middle; border: 1px solid #ccc; }
-  details.data summary .count, details.data summary .note { font-weight: 400; color: #5e5e5e; font-size: 14px; }
-  .table-wrap { max-height: 560px; overflow: auto; margin-bottom: 16px; }
-  .data-table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-  .data-table th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 500; border-bottom: 2px solid #000; padding: 6px 10px; }
-  .data-table td { padding: 3px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
-  .sw { display: inline-block; width: 15px; height: 15px; vertical-align: middle; border: 1px solid #ccc; }
-  .source { text-align: right; }
-  @media (max-width: 640px) { .formula { font-size: 18px; } details.data summary .ramp { width: 60px; } }
+  /* The measurement tables are the one element the other pages don't have; kept plain. */
+  details.data { border-top: 1px solid #000; }
+  details.data:last-of-type { border-bottom: 1px solid #000; }
+  details.data summary { cursor: pointer; padding: 10px 0; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; list-style: none; display: flex; align-items: center; gap: 14px; }
+  details.data summary::-webkit-details-marker { display: none; }
+  details.data summary::after { content: "+"; margin-left: auto; font-size: 20px; line-height: 1; }
+  details.data[open] summary::after { content: "\2212"; }
+  details.data summary .ramp { width: 160px; height: 10px; flex: none; }
+  details.data summary .count, details.data summary .note { text-transform: none; color: #5e5e5e; letter-spacing: .01em; }
+  .table-wrap { max-height: 520px; overflow: auto; margin-bottom: 14px; }
+  .data-table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .data-table th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 500; padding: 6px 12px 6px 0; border-bottom: 1px solid #000; }
+  .data-table td { padding: 2px 12px 2px 0; white-space: nowrap; }
+  .sw { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; outline: 1px solid rgba(0,0,0,.15); }
+  @media (max-width: 640px) { details.data summary .ramp { width: 60px; } details.data summary .count { display: none; } }
 </style>
 </head>
 <body>
@@ -43,78 +41,68 @@
 <main id="page">
 <div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 607.3 75.52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SK6805-1515 LEDs, research, December 2021"><title>sk6805-1515 leds</title><polygon points="0 0 0 73.16 607.3 73.16 607.3 0"></polygon><text style="font-size:26px;fill:#fff;font-family:Arial" x="601.61" y="67.08" text-anchor="end">SK6805-1515 LEDS</text><line style="fill:none;stroke:#fff" x1="601.61" x2="13.01" y1="40.91" y2="40.91"></line><text style="font-size:7.4749px;fill:#fff;font-family:Arial;white-space:pre" transform="translate(15.16 50.63) scale(1 1.06)">  RESEARCH</text><text style="font-size:35.69px;fill:#fff;font-family:Arial;font-weight:700" transform="translate(13.01 36.86)">R</text><text style="font-size:11.8877px;fill:#fff;font-family:Arial" x="601.61" y="33.73" text-anchor="end">DECEMBER 2021</text></svg></div></div><div class="block b-text"><div class="text"><ul>
 <li><h2>Documented how SK6805-1515 package markings vary between production batches</h2></li>
-<li><h2>Built a KiCad 5 footprint and STEP model with unambiguous orientation marks</h2></li>
-<li><h2>Measured strip current at over a thousand colour values on a 147-LED strip</h2></li>
+<li><h2>Built a KiCad 5 footprint and STEP model with clear orientation marks</h2></li>
+<li><h2>Measured current draw at over a thousand colour values on a 147 LED strip</h2></li>
 <li><h2>Derived a per-LED current formula, including the draw while the LEDs are off</h2></li>
-</ul></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div></div></div>
-<div class="row"><div class="col span-7"><div class="block b-text"><div class="text"><h3 class="section">Chip package and marking</h3>
-<p>These chips are made by a few different people. I've seen at least
+</ul></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CHIP PACKAGE AND MARKING"><title>chip package and marking</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">CHIP PACKAGE AND MARKING</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div></div></div>
+<div class="row"><div class="col span-8"><div class="block b-image-classic"><figure class="img-block cap-overlay"><div class="frame"><img src="images/package-2.JPG" alt="Datasheet mechanical drawing of the SK6805-1515" loading="lazy" decoding="async" data-full="images/package-2.JPG"></div><figcaption><p>The datasheet drawing. Most parts I've seen don't quite match it.</p></figcaption></figure></div><div class="block b-text"><div class="text"><p>These chips are made by a few different people. I've seen at least
 <a href="http://www.normandled.com/upload/201903/SK6805-1515%20LED%20Datasheet.pdf">Normand LED</a>,
-<a href="https://cdn-shop.adafruit.com/product-files/4492/Datasheet.pdf">iPixel LED</a>, and the various
-AliExpress sources. The information here is culled from all of these sources plus personal experience.
+<a href="https://cdn-shop.adafruit.com/product-files/4492/Datasheet.pdf">iPixel LED</a> and the various
+AliExpress sources. The information here is culled from all of these plus personal experience.
 (Seriously, this is more than you ever wanted to know about these suckers.)</p>
 <p>The chips themselves, as well as being tiny, seem to be marked slightly differently in each production
-batch, and the datasheet illustration doesn't quite match most of the ones I've seen.</p>
-<p>I've had boards assembled to test this: <strong>the arrow points towards the VDD pin</strong>,
-regardless of the spacing.</p>
-<p>The datasheets aren't much help in keeping track of the part's top and bottom. In my KiCad work I use the
-footprint below to keep my own sanity, which translates into the pick-and-place loading diagram beside it.
-Talk to your fab house about which feed direction is right for you.</p></div></div></div><div class="col span-5"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/package-1.JPG" alt="Underside of an SK6805-1515 with the orientation arrow highlighted" loading="lazy" decoding="async" data-full="images/package-1.JPG"></div><figcaption><p>Underside of a production part. The arrow (highlighted) points to VDD.</p></figcaption></figure></div><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/package-2.JPG" alt="Datasheet mechanical drawing of the SK6805-1515" loading="lazy" decoding="async" data-full="images/package-2.JPG"></div><figcaption><p>The datasheet drawing, which doesn't match every batch.</p></figcaption></figure></div></div></div>
-<div class="row"><div class="col span-6"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/1515-footprint.PNG" alt="KiCad footprint with top and bottom marked" loading="lazy" decoding="async" data-full="images/1515-footprint.PNG"></div><figcaption><p>The footprint I use, with top and bottom marked.</p></figcaption></figure></div></div><div class="col span-6"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/feeder-loading.PNG" alt="Pick and place feeder loading diagram" loading="lazy" decoding="async" data-full="images/feeder-loading.PNG"></div><figcaption><p>Resulting pick-and-place loading diagram (red emphasis mine).</p></figcaption></figure></div></div></div>
-<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div></div></div>
-<div class="row"><div class="col span-8"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/kicad-6805-footprint.PNG" alt="The SK6805-1515 KiCad footprint and 3D model" loading="lazy" decoding="async" data-full="images/kicad-6805-footprint.PNG"></div><figcaption><p>The KiCad library footprint, with the orientation features above.</p></figcaption></figure></div></div><div class="col span-4"><div class="block b-text"><div class="text"><h3 class="section">KiCad library</h3>
-<p>I've made a KiCad 5 library with all of the above features. Hopefully it saves you some headaches. There's
-also a STEP file with the correct rotation marks.</p>
-<ul class="downloads">
-<li><a href="kicad_library/sk6805-1515.pretty/sk68015-1515.kicad_mod" download>KiCad footprint (.kicad_mod)</a></li>
-<li><a href="kicad_library/sk6805-1515.stp" download>3D model (.stp)</a></li>
-<li><a href="images/SK6805-1515-LED-Datasheet.pdf">Datasheet (PDF)</a></li>
-<li><a href="https://github.com/alorman/sk6805-1515-info/tree/main/kicad_library">Library folder on GitHub</a></li>
-</ul></div></div></div></div>
-<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div><div class="block b-text"><div class="text"><h3 class="section">LED current usage</h3>
-<p>This is where I've found the least information about these chips. The spec sheet helpfully says
-<code>0.1 Watt</code>. Scale that to over 1,000 LEDs and it has major impacts on your power supply, so I
-decided to do some testing.</p>
-<p>The strangest finding is that the 1515 LEDs use a non-trivial amount of current <strong>while they're not
-illuminated</strong>. Ultra-low-power projects should take this into account. After a linear regression of the
-data below, the best formula I've come up with is:</p>
-<p class="formula">I<sub>consumed</sub> = ((R + G + B) &times; 0.017813) + 0.58108</p>
-<ul>
-<li><code>R</code>, <code>G</code> and <code>B</code> are the 8-bit RGB values of the desired colour (0&ndash;255)</li>
-<li><code>I<sub>consumed</sub></code> is the current in mA consumed <strong>per LED</strong></li>
-<li><code>0.58108</code> accounts for the current used at zero output</li>
-</ul>
-<p>There are very slight differences between the R, G and B channels, but they're close enough to treat as
-one. The formula gives a slightly high reading for white: the slope for white is more accurately 0.017207
-rather than 0.017813, which amounts to single-digit mA on a 147-LED strip.</p></div></div></div></div>
-<div class="row"><div class="col span-12"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/current-use-over-intensity.PNG" alt="Chart of measured strip current against intensity for red, green, blue and white" loading="lazy" decoding="async" data-full="images/current-use-over-intensity.PNG"></div><figcaption><p>Measured current on a 147-LED strip against intensity (0&ndash;255) for R, G, B and white.</p></figcaption></figure></div></div></div>
-<div class="row"><div class="col span-6"><div class="block b-text"><div class="text"><p>The current use of the R, G and B values is very, very close to identical.</p>
-<p>The rapid non-linearity of white above about 100/255 is because the traces in the strip are no longer
-negligible resistors: the first LEDs draw a lot of power and the later ones see a large voltage drop. This is
-why it's recommended to power these strips from both ends, and possibly mid-span as well. For the maths
-I've only used white intensities up to about 100/255, to avoid the resistance problems.</p>
-<h3 class="section">RGB and HSV</h3>
-<p>See <a href="https://learn.adafruit.com/adafruit-neopixel-uberguide/arduino-library-use#hsv-hue-saturation-value-colors-dot-dot-dot-3024464-41">Adafruit's excellent guide</a>.
-RGB is great for working out how much power the LED will use; HSV is great for fading between colours in a
-human-readable way.</p></div></div></div><div class="col span-6"><div class="block b-text"><div class="text"><h3 class="section">Test methodology</h3>
-<ul>
-<li>2&times; <a href="https://www.adafruit.com/product/4368">Adafruit Ultra Skinny 1515 strip</a>, soldered together
-and slightly modified for a total of 148 LEDs (147 lit), powered from one end only</li>
-<li><a href="https://siglentna.com/power-supplies/spd3303x-spd3303x-e-series-programmable-dc-power-supply/">Siglent SPD3303X-E</a>
-power supply at 5.00&nbsp;V, current limit 2&nbsp;A</li>
-<li><a href="https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-789">Fluke 789 ProcessMeter</a>
-on the mA scale, wired in series and ground-truthed against the supply (claimed accuracy 0.2%&nbsp;+&nbsp;2)</li>
-<li><a href="led-evaluation-code/led-eval-code-rev00/led-eval-code-rev00.ino">The test code I wrote</a></li>
-<li>Excel, to log results by hand (yes, this was as frustrating as it sounds)</li>
-</ul>
-<h3 class="section">About gamma correction</h3>
-<p>It's entirely possible I coded the gamma correction incorrectly, but I saw very strange results: the lower
-ranges behaved as they should, then what should have been red went to pink, then white. See
-<a href="https://learn.adafruit.com/led-tricks-gamma-correction">Adafruit on gamma correction</a>. It
-<em>is</em> important, even if I couldn't get it to work correctly.</p></div></div></div></div>
-<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div><div class="block b-text"><div class="text"><h3 class="section">Measurements</h3>
-<p>Every step of each channel, measured as total strip current and calculated per LED. Rows without a measured
-value are calculated from the formula. Click a table to expand it.</p></div></div><div class="block b-text"><details class="data">
+batch, and the datasheet illustration doesn't quite match most of the ones I've seen. I've had boards
+assembled to test this: the arrow is pointing towards the VDD pin, regardless of the spacing.</p></div></div></div><div class="col span-4"><div class="block b-gallery"><div class="gallery-stacked"><div class="stack-item"><img src="images/package-1.JPG" alt="Underside of an SK6805-1515 with the orientation arrow highlighted" loading="lazy" decoding="async" data-full="images/package-1.JPG"></div></div></div><div class="block b-image-classic"><figure class="img-block cap-overlay"><div class="frame"><img src="images/1515-footprint.PNG" alt="KiCad footprint with top and bottom marked" loading="lazy" decoding="async" data-full="images/1515-footprint.PNG"></div><figcaption><p>The footprint I use in KiCad to keep top and bottom straight.</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FOOTPRINT AND PICK AND PLACE"><title>footprint and pick and place</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">FOOTPRINT AND PICK AND PLACE</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div></div></div>
+<div class="row"><div class="col span-6"><div class="block b-text"><div class="text"><p>The datasheets aren't super helpful in keeping track of the part's top and bottom
+layers. In my KiCad work I've used the footprint above to help keep my own sanity.</p>
+<p>That then translates to the loading diagram for pick and place (red emphasis mine). Talk to your fab
+house about which feed direction is right for you.</p></div></div></div><div class="col span-6"><div class="block b-image-classic"><figure class="img-block cap-overlay"><div class="frame"><img src="images/feeder-loading.PNG" alt="Pick and place feeder loading diagram" loading="lazy" decoding="async" data-full="images/feeder-loading.PNG"></div><figcaption><p>Feeder loading diagram for pick and place, red emphasis mine.</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KICAD LIBRARY"><title>kicad library</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">KICAD LIBRARY</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div></div></div>
+<div class="row"><div class="col span-8"><div class="block b-image-classic"><figure class="img-block cap-overlay"><div class="frame"><img src="images/kicad-6805-footprint.PNG" alt="The SK6805-1515 KiCad footprint" loading="lazy" decoding="async" data-full="images/kicad-6805-footprint.PNG"></div><figcaption><p>The KiCad 5 library footprint, with all of the orientation features above.</p></figcaption></figure></div></div><div class="col span-4"><div class="block b-text"><div class="text"><p>I've made a KiCad 5 library that has all of the above features. Hopefully it saves
+you headaches. I've also included a STEP file that has the correct rotation marks.</p>
+<p><a href="kicad_library/sk6805-1515.pretty/sk68015-1515.kicad_mod" download>KiCad footprint</a><br>
+<a href="kicad_library/sk6805-1515.stp" download>STEP file</a><br>
+<a href="images/SK6805-1515-LED-Datasheet.pdf">Datasheet (PDF)</a><br>
+<a href="https://github.com/alorman/sk6805-1515-info/tree/main/kicad_library">Library on GitHub</a></p></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LED CURRENT USAGE"><title>led current usage</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">LED CURRENT USAGE</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div><div class="block b-image-classic"><figure class="img-block cap-overlay"><div class="frame"><img src="images/current-use-over-intensity.PNG" alt="Chart of measured strip current against intensity for red, green, blue and white" loading="lazy" decoding="async" data-full="images/current-use-over-intensity.PNG"></div><figcaption><p>Measured current on a 147 LED strip against intensity (0-255) for red, green, blue and white.</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-7"><div class="block b-text"><div class="text"><p>This is where I've found the least information about these chips. The spec sheet
+helpfully says 0.1 Watt. When you scale this to over 1,000 LEDs it has major impacts on your power supply,
+so I decided to do some testing.</p>
+<p>Ultimately, the strangest finding is that the 1515 LEDs use a non-trivial amount of current while they're
+not illuminated. Ultra-low power projects should take this into account. After some linear regression of
+the data below, the best formula I've come up with is:</p>
+<h2>I<sub>consumed</sub> = ((R + G + B) &times; 0.017813) + 0.58108</h2>
+<p>Where R, G and B are the 8-bit values of the desired colour (0-255), I<sub>consumed</sub> is the current
+in mA consumed per LED, and 0.58108 accounts for the current used at zero output.</p>
+<p>While there are very, very slight differences between the R, G and B values, they're close enough to
+treat as the same. This gives a slightly high reading for white: the slope for white is more accurately
+0.017207, which amounts to single-digit mA on a 147 LED strip.</p></div></div></div><div class="col span-5"><div class="block b-text"><div class="text"><p>The current use of the R, G and B values is very, very close to identical.</p>
+<p>The rapid non-linearity of the white values around 100/255 intensity is due to the traces in the strip
+no longer being negligible resistors. Simply, the first bunch of LEDs draw a ton of power and the later
+ones see a large voltage drop. This is why it's recommended to power these strips from both ends, and
+possibly mid-span as well. For the math, I've only used white up to about 100/255.</p>
+<p>The data is worked in both RGB (great for determining how much power the LED will use) and HSV (great
+for fading between colours in a human-readable way). See
+<a href="https://learn.adafruit.com/adafruit-neopixel-uberguide/arduino-library-use#hsv-hue-saturation-value-colors-dot-dot-dot-3024464-41">Adafruit's excellent guide</a>
+for further reading.</p></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TEST METHODOLOGY"><title>test methodology</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">TEST METHODOLOGY</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div></div></div>
+<div class="row"><div class="col span-6"><div class="block b-text"><div class="text"><p>This was tested using two
+<a href="https://www.adafruit.com/product/4368">Adafruit Ultra Skinny 1515 strips</a> soldered together and
+slightly modified for a total of 148 LEDs (147 lit), powered from one side only, on a
+<a href="https://siglentna.com/power-supplies/spd3303x-spd3303x-e-series-programmable-dc-power-supply/">Siglent SPD3303X-E</a>
+supply set to 5.00V with a 2A current limit.</p>
+<p>Current going into the strip was measured with a
+<a href="https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-789">Fluke 789 ProcessMeter</a>
+wired in series on the mA scale (claimed accuracy 0.2% + 2) and ground-truthed against the power supply,
+driven by <a href="led-evaluation-code/led-eval-code-rev00/led-eval-code-rev00.ino">test code I wrote</a>.
+Results were logged by hand in Excel (yes, this was as frustrating as it sounds).</p></div></div></div><div class="col span-6"><div class="block b-text"><div class="text"><p>It is entirely possible I coded the gamma correction incorrectly, however I was seeing
+very strange results. Lower ranges behaved as they should, then what should have been red went to pink,
+then white. Very odd.</p>
+<p>See <a href="https://learn.adafruit.com/led-tricks-gamma-correction">Adafruit</a> about gamma
+correction. It is important, even if I couldn't get it to work correctly.</p></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 549.69 24.38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEASUREMENTS"><title>measurements</title><text style="font-size:11px;fill:#231f20;font-family:ArialMT, Arial" x="542" y="15.82" text-anchor="end">MEASUREMENTS</text><line style="fill:#fff;stroke:#231f20;stroke-width:2px" x1="548.69" x2="548.69" y1="15.38" y2="24.38"></line><path d="M193.37,572.62v4.77a15.1,15.1,0,0,0,15.1,15.1H741.07" style="fill:none;stroke:#231f20;stroke-miterlimit:10;stroke-width:2px" transform="translate(-192.37 -572.62)"></path></svg></div></div><div class="block b-text"><div class="text"><p>Every step of each colour, measured as total strip current and worked out per LED.
+Steps without a measured value are calculated. Select a colour to open its table.</p></div></div><div class="block b-text"><details class="data">
 <summary><span class="ramp" style="background:linear-gradient(to right,#000000,#FF0000)"></span>Pure red <span class="count">256 steps, 253 measured</span></summary>
 <div class="table-wrap"><table class="data-table">
 <thead><tr><th>Swatch</th><th>HSV</th><th>RGB</th><th>Hex</th><th>Measured, strip (mA)</th><th>Per LED (mA)</th></tr></thead>
@@ -1165,8 +1153,12 @@ value are calculated from the formula. Click a table to expand it.</p></div></di
 <tr><td><span class="sw" style="background:#FEFEFE"></span></td><td>21845,100,254</td><td>254,254,254</td><td>FEFEFE</td><td></td><td>13.6932</td></tr>
 <tr><td><span class="sw" style="background:#FFFFFF"></span></td><td>21845,100,255</td><td>255,255,255</td><td>FFFFFF</td><td></td><td>13.7448</td></tr>
 </tbody></table></div>
-</details></div><div class="block b-text"><div class="text"><p class="source"><a href="https://github.com/alorman/sk6805-1515-info">Source, data and code on GitHub</a></p></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 489.59 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>footer ending</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="476.09" y1="7.5" y2="7.5"></line><circle style="fill:none;stroke:#000;stroke-width:3px;stroke-linejoin:bevel" cx="482.09" cy="7.5" r="6"></circle></svg></div></div></div></div>
+</details></div><div class="block b-code"><div class="code"><svg viewBox="0 0 489.59 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>footer ending</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="476.09" y1="7.5" y2="7.5"></line><circle style="fill:none;stroke:#000;stroke-width:3px;stroke-linejoin:bevel" cx="482.09" cy="7.5" r="6"></circle></svg></div></div></div></div>
 </main>
+<footer class="site-footer">
+<a class="back-to-top" href="#">Back to Top</a>
+<h3>(C) Alex Lorman 2008-2024</h3>
+</footer>
 <!-- Same TEMPORARY note as the stylesheet above. -->
 <script src="https://alorman.github.io/dev-site/assets/site.js" defer></script>
 <script src="/assets/site.js" defer></script>
