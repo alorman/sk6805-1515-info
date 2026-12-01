@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SK6805-1515 LEDs — Alex Lorman</title>
+<meta name="description" content="Package markings, a KiCad footprint and measured current draw for SK6805-1515 addressable RGB LEDs.">
+<meta property="og:title" content="SK6805-1515 LEDs — Alex Lorman">
+<meta property="og:description" content="Package markings, a KiCad footprint and measured current draw for SK6805-1515 addressable RGB LEDs.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<!-- TEMPORARY while the main site lives at /dev-site/: remove this line once it is the
+     alorman.github.io user site. The /assets/ line below then serves the same file. -->
+<link rel="stylesheet" href="https://alorman.github.io/dev-site/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* Page-specific additions on top of the shared site.css */
+  h3.section { text-transform: uppercase; letter-spacing: .08em; margin: 0 0 .8em; }
+  .text code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; background: #f3f3f3; padding: .1em .35em; }
+  .formula { font-size: 24px; font-weight: 500; letter-spacing: .04em; text-align: center; margin: 1.4em 0; padding: .8em 0; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+  .downloads { padding-left: 1.2em; }
+  details.data { border-top: 1px solid #ddd; }
+  details.data:last-of-type { border-bottom: 1px solid #ddd; }
+  details.data summary { cursor: pointer; padding: 12px 0; font-weight: 500; letter-spacing: .04em; list-style-position: inside; }
+  details.data summary .ramp { display: inline-block; width: 120px; height: 12px; margin: 0 12px 0 6px; vertical-align: middle; border: 1px solid #ccc; }
+  details.data summary .count, details.data summary .note { font-weight: 400; color: #5e5e5e; font-size: 14px; }
+  .table-wrap { max-height: 560px; overflow: auto; margin-bottom: 16px; }
+  .data-table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .data-table th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 500; border-bottom: 2px solid #000; padding: 6px 10px; }
+  .data-table td { padding: 3px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  .sw { display: inline-block; width: 15px; height: 15px; vertical-align: middle; border: 1px solid #ccc; }
+  .source { text-align: right; }
+  @media (max-width: 640px) { .formula { font-size: 18px; } details.data summary .ramp { width: 60px; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="/">Alex Lorman</a>
+</header>
+<main id="page">
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 607.3 75.52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SK6805-1515 LEDs, research, December 2021"><title>sk6805-1515 leds</title><polygon points="0 0 0 73.16 607.3 73.16 607.3 0"></polygon><text style="font-size:26px;fill:#fff;font-family:Arial" x="601.61" y="67.08" text-anchor="end">SK6805-1515 LEDS</text><line style="fill:none;stroke:#fff" x1="601.61" x2="13.01" y1="40.91" y2="40.91"></line><text style="font-size:7.4749px;fill:#fff;font-family:Arial;white-space:pre" transform="translate(15.16 50.63) scale(1 1.06)">  RESEARCH</text><text style="font-size:35.69px;fill:#fff;font-family:Arial;font-weight:700" transform="translate(13.01 36.86)">R</text><text style="font-size:11.8877px;fill:#fff;font-family:Arial" x="601.61" y="33.73" text-anchor="end">DECEMBER 2021</text></svg></div></div><div class="block b-text"><div class="text"><ul>
+<li><h2>Documented how SK6805-1515 package markings vary between production batches</h2></li>
+<li><h2>Built a KiCad 5 footprint and STEP model with unambiguous orientation marks</h2></li>
+<li><h2>Measured strip current at over a thousand colour values on a 147-LED strip</h2></li>
+<li><h2>Derived a per-LED current formula, including the draw while the LEDs are off</h2></li>
+</ul></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div></div></div>
+<div class="row"><div class="col span-7"><div class="block b-text"><div class="text"><h3 class="section">Chip package and marking</h3>
+<p>These chips are made by a few different people. I've seen at least
+<a href="http://www.normandled.com/upload/201903/SK6805-1515%20LED%20Datasheet.pdf">Normand LED</a>,
+<a href="https://cdn-shop.adafruit.com/product-files/4492/Datasheet.pdf">iPixel LED</a>, and the various
+AliExpress sources. The information here is culled from all of these sources plus personal experience.
+(Seriously, this is more than you ever wanted to know about these suckers.)</p>
+<p>The chips themselves, as well as being tiny, seem to be marked slightly differently in each production
+batch, and the datasheet illustration doesn't quite match most of the ones I've seen.</p>
+<p>I've had boards assembled to test this: <strong>the arrow points towards the VDD pin</strong>,
+regardless of the spacing.</p>
+<p>The datasheets aren't much help in keeping track of the part's top and bottom. In my KiCad work I use the
+footprint below to keep my own sanity, which translates into the pick-and-place loading diagram beside it.
+Talk to your fab house about which feed direction is right for you.</p></div></div></div><div class="col span-5"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/package-1.JPG" alt="Underside of an SK6805-1515 with the orientation arrow highlighted" loading="lazy" decoding="async" data-full="images/package-1.JPG"></div><figcaption><p>Underside of a production part. The arrow (highlighted) points to VDD.</p></figcaption></figure></div><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/package-2.JPG" alt="Datasheet mechanical drawing of the SK6805-1515" loading="lazy" decoding="async" data-full="images/package-2.JPG"></div><figcaption><p>The datasheet drawing, which doesn't match every batch.</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-6"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/1515-footprint.PNG" alt="KiCad footprint with top and bottom marked" loading="lazy" decoding="async" data-full="images/1515-footprint.PNG"></div><figcaption><p>The footprint I use, with top and bottom marked.</p></figcaption></figure></div></div><div class="col span-6"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/feeder-loading.PNG" alt="Pick and place feeder loading diagram" loading="lazy" decoding="async" data-full="images/feeder-loading.PNG"></div><figcaption><p>Resulting pick-and-place loading diagram (red emphasis mine).</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div></div></div>
+<div class="row"><div class="col span-8"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/kicad-6805-footprint.PNG" alt="The SK6805-1515 KiCad footprint and 3D model" loading="lazy" decoding="async" data-full="images/kicad-6805-footprint.PNG"></div><figcaption><p>The KiCad library footprint, with the orientation features above.</p></figcaption></figure></div></div><div class="col span-4"><div class="block b-text"><div class="text"><h3 class="section">KiCad library</h3>
+<p>I've made a KiCad 5 library with all of the above features. Hopefully it saves you some headaches. There's
+also a STEP file with the correct rotation marks.</p>
+<ul class="downloads">
+<li><a href="kicad_library/sk6805-1515.pretty/sk68015-1515.kicad_mod" download>KiCad footprint (.kicad_mod)</a></li>
+<li><a href="kicad_library/sk6805-1515.stp" download>3D model (.stp)</a></li>
+<li><a href="images/SK6805-1515-LED-Datasheet.pdf">Datasheet (PDF)</a></li>
+<li><a href="https://github.com/alorman/sk6805-1515-info/tree/main/kicad_library">Library folder on GitHub</a></li>
+</ul></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div><div class="block b-text"><div class="text"><h3 class="section">LED current usage</h3>
+<p>This is where I've found the least information about these chips. The spec sheet helpfully says
+<code>0.1 Watt</code>. Scale that to over 1,000 LEDs and it has major impacts on your power supply, so I
+decided to do some testing.</p>
+<p>The strangest finding is that the 1515 LEDs use a non-trivial amount of current <strong>while they're not
+illuminated</strong>. Ultra-low-power projects should take this into account. After a linear regression of the
+data below, the best formula I've come up with is:</p>
+<p class="formula">I<sub>consumed</sub> = ((R + G + B) &times; 0.017813) + 0.58108</p>
+<ul>
+<li><code>R</code>, <code>G</code> and <code>B</code> are the 8-bit RGB values of the desired colour (0&ndash;255)</li>
+<li><code>I<sub>consumed</sub></code> is the current in mA consumed <strong>per LED</strong></li>
+<li><code>0.58108</code> accounts for the current used at zero output</li>
+</ul>
+<p>There are very slight differences between the R, G and B channels, but they're close enough to treat as
+one. The formula gives a slightly high reading for white: the slope for white is more accurately 0.017207
+rather than 0.017813, which amounts to single-digit mA on a 147-LED strip.</p></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-image-classic"><figure class="img-block cap-below"><div class="frame"><img src="images/current-use-over-intensity.PNG" alt="Chart of measured strip current against intensity for red, green, blue and white" loading="lazy" decoding="async" data-full="images/current-use-over-intensity.PNG"></div><figcaption><p>Measured current on a 147-LED strip against intensity (0&ndash;255) for R, G, B and white.</p></figcaption></figure></div></div></div>
+<div class="row"><div class="col span-6"><div class="block b-text"><div class="text"><p>The current use of the R, G and B values is very, very close to identical.</p>
+<p>The rapid non-linearity of white above about 100/255 is because the traces in the strip are no longer
+negligible resistors: the first LEDs draw a lot of power and the later ones see a large voltage drop. This is
+why it's recommended to power these strips from both ends, and possibly mid-span as well. For the maths
+I've only used white intensities up to about 100/255, to avoid the resistance problems.</p>
+<h3 class="section">RGB and HSV</h3>
+<p>See <a href="https://learn.adafruit.com/adafruit-neopixel-uberguide/arduino-library-use#hsv-hue-saturation-value-colors-dot-dot-dot-3024464-41">Adafruit's excellent guide</a>.
+RGB is great for working out how much power the LED will use; HSV is great for fading between colours in a
+human-readable way.</p></div></div></div><div class="col span-6"><div class="block b-text"><div class="text"><h3 class="section">Test methodology</h3>
+<ul>
+<li>2&times; <a href="https://www.adafruit.com/product/4368">Adafruit Ultra Skinny 1515 strip</a>, soldered together
+and slightly modified for a total of 148 LEDs (147 lit), powered from one end only</li>
+<li><a href="https://siglentna.com/power-supplies/spd3303x-spd3303x-e-series-programmable-dc-power-supply/">Siglent SPD3303X-E</a>
+power supply at 5.00&nbsp;V, current limit 2&nbsp;A</li>
+<li><a href="https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-789">Fluke 789 ProcessMeter</a>
+on the mA scale, wired in series and ground-truthed against the supply (claimed accuracy 0.2%&nbsp;+&nbsp;2)</li>
+<li><a href="led-evaluation-code/led-eval-code-rev00/led-eval-code-rev00.ino">The test code I wrote</a></li>
+<li>Excel, to log results by hand (yes, this was as frustrating as it sounds)</li>
+</ul>
+<h3 class="section">About gamma correction</h3>
+<p>It's entirely possible I coded the gamma correction incorrectly, but I saw very strange results: the lower
+ranges behaved as they should, then what should have been red went to pink, then white. See
+<a href="https://learn.adafruit.com/led-tricks-gamma-correction">Adafruit on gamma correction</a>. It
+<em>is</em> important, even if I couldn't get it to work correctly.</p></div></div></div></div>
+<div class="row"><div class="col span-12"><div class="block b-code"><div class="code"><svg viewBox="0 0 638.09 13.5" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>bar</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="636.59" y1="6.75" y2="6.75"></line><line style="fill:none;stroke:#000;stroke-width:3px" x1="636.59" x2="636.59" y2="13.5"></line></svg></div></div><div class="block b-text"><div class="text"><h3 class="section">Measurements</h3>
+<p>Every step of each channel, measured as total strip current and calculated per LED. Rows without a measured
+value are calculated from the formula. Click a table to expand it.</p></div></div><div class="block b-text"><details class="data">
+<summary><span class="ramp" style="background:linear-gradient(to right,#000000,#FF0000)"></span>Pure red <span class="count">256 steps, 253 measured</span></summary>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Swatch</th><th>HSV</th><th>RGB</th><th>Hex</th><th>Measured, strip (mA)</th><th>Per LED (mA)</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><td>0,100,0</td><td>0,0,0</td><td>000000</td><td>86</td><td>0.5811</td></tr>
+<tr><td><span class="sw" style="background:#010000"></span></td><td>0,100,1</td><td>1,0,0</td><td>010000</td><td>88</td><td>0.5989</td></tr>
+<tr><td><span class="sw" style="background:#020000"></span></td><td>0,100,2</td><td>2,0,0</td><td>020000</td><td>91</td><td>0.6167</td></tr>
+<tr><td><span class="sw" style="background:#030000"></span></td><td>0,100,3</td><td>3,0,0</td><td>030000</td><td>93</td><td>0.6345</td></tr>
+<tr><td><span class="sw" style="background:#040000"></span></td><td>0,100,4</td><td>4,0,0</td><td>040000</td><td>96</td><td>0.6523</td></tr>
+<tr><td><span class="sw" style="background:#050000"></span></td><td>0,100,5</td><td>5,0,0</td><td>050000</td><td>98</td><td>0.6701</td></tr>
+<tr><td><span class="sw" style="background:#060000"></span></td><td>0,100,6</td><td>6,0,0</td><td>060000</td><td>101</td><td>0.6880</td></tr>
+<tr><td><span class="sw" style="background:#070000"></span></td><td>0,100,7</td><td>7,0,0</td><td>070000</td><td>103</td><td>0.7058</td></tr>
+<tr><td><span class="sw" style="background:#080000"></span></td><td>0,100,8</td><td>8,0,0</td><td>080000</td><td>106</td><td>0.7236</td></tr>
+<tr><td><span class="sw" style="background:#090000"></span></td><td>0,100,9</td><td>9,0,0</td><td>090000</td><td>108</td><td>0.7414</td></tr>
+<tr><td><span class="sw" style="background:#0A0000"></span></td><td>0,100,10</td><td>10,0,0</td><td>0A0000</td><td>111</td><td>0.7592</td></tr>
+<tr><td><span class="sw" style="background:#0B0000"></span></td><td>0,100,11</td><td>11,0,0</td><td>0B0000</td><td>114</td><td>0.7770</td></tr>
+<tr><td><span class="sw" style="background:#0C0000"></span></td><td>0,100,12</td><td>12,0,0</td><td>0C0000</td><td>116</td><td>0.7948</td></tr>
+<tr><td><span class="sw" style="background:#0D0000"></span></td><td>0,100,13</td><td>13,0,0</td><td>0D0000</td><td>119</td><td>0.8127</td></tr>
+<tr><td><span class="sw" style="background:#0E0000"></span></td><td>0,100,14</td><td>14,0,0</td><td>0E0000</td><td>121</td><td>0.8305</td></tr>
+<tr><td><span class="sw" style="background:#0F0000"></span></td><td>0,100,15</td><td>15,0,0</td><td>0F0000</td><td>124</td><td>0.8483</td></tr>
+<tr><td><span class="sw" style="background:#100000"></span></td><td>0,100,16</td><td>16,0,0</td><td>100000</td><td>126</td><td>0.8661</td></tr>
+<tr><td><span class="sw" style="background:#110000"></span></td><td>0,100,17</td><td>17,0,0</td><td>110000</td><td>129</td><td>0.8839</td></tr>
+<tr><td><span class="sw" style="background:#120000"></span></td><td>0,100,18</td><td>18,0,0</td><td>120000</td><td>131</td><td>0.9017</td></tr>
+<tr><td><span class="sw" style="background:#130000"></span></td><td>0,100,19</td><td>19,0,0</td><td>130000</td><td>134</td><td>0.9195</td></tr>
+<tr><td><span class="sw" style="background:#140000"></span></td><td>0,100,20</td><td>20,0,0</td><td>140000</td><td>137</td><td>0.9373</td></tr>
+<tr><td><span class="sw" style="background:#150000"></span></td><td>0,100,21</td><td>21,0,0</td><td>150000</td><td>139</td><td>0.9552</td></tr>
+<tr><td><span class="sw" style="background:#160000"></span></td><td>0,100,22</td><td>22,0,0</td><td>160000</td><td>141</td><td>0.9730</td></tr>
+<tr><td><span class="sw" style="background:#170000"></span></td><td>0,100,23</td><td>23,0,0</td><td>170000</td><td>145</td><td>0.9908</td></tr>
+<tr><td><span class="sw" style="background:#180000"></span></td><td>0,100,24</td><td>24,0,0</td><td>180000</td><td>147</td><td>1.0086</td></tr>
+<tr><td><span class="sw" style="background:#190000"></span></td><td>0,100,25</td><td>25,0,0</td><td>190000</td><td>150</td><td>1.0264</td></tr>
+<tr><td><span class="sw" style="background:#1A0000"></span></td><td>0,100,26</td><td>26,0,0</td><td>1A0000</td><td>152</td><td>1.0442</td></tr>
+<tr><td><span class="sw" style="background:#1B0000"></span></td><td>0,100,27</td><td>27,0,0</td><td>1B0000</td><td>155</td><td>1.0620</td></tr>
+<tr><td><span class="sw" style="background:#1C0000"></span></td><td>0,100,28</td><td>28,0,0</td><td>1C0000</td><td>157</td><td>1.0798</td></tr>
+<tr><td><span class="sw" style="background:#1D0000"></span></td><td>0,100,29</td><td>29,0,0</td><td>1D0000</td><td>160</td><td>1.0977</td></tr>
+<tr><td><span class="sw" style="background:#1E0000"></span></td><td>0,100,30</td><td>30,0,0</td><td>1E0000</td><td>162</td><td>1.1155</td></tr>
+<tr><td><span class="sw" style="background:#1F0000"></span></td><td>0,100,31</td><td>31,0,0</td><td>1F0000</td><td>165</td><td>1.1333</td></tr>
+<tr><td><span class="sw" style="background:#200000"></span></td><td>0,100,32</td><td>32,0,0</td><td>200000</td><td>168</td><td>1.1511</td></tr>
+<tr><td><span class="sw" style="background:#210000"></span></td><td>0,100,33</td><td>33,0,0</td><td>210000</td><td>170</td><td>1.1689</td></tr>
+<tr><td><span class="sw" style="background:#220000"></span></td><td>0,100,34</td><td>34,0,0</td><td>220000</td><td>173</td><td>1.1867</td></tr>
+<tr><td><span class="sw" style="background:#230000"></span></td><td>0,100,35</td><td>35,0,0</td><td>230000</td><td>175</td><td>1.2045</td></tr>
+<tr><td><span class="sw" style="background:#240000"></span></td><td>0,100,36</td><td>36,0,0</td><td>240000</td><td>178</td><td>1.2224</td></tr>
+<tr><td><span class="sw" style="background:#250000"></span></td><td>0,100,37</td><td>37,0,0</td><td>250000</td><td>180</td><td>1.2402</td></tr>
+<tr><td><span class="sw" style="background:#260000"></span></td><td>0,100,38</td><td>38,0,0</td><td>260000</td><td>182</td><td>1.2580</td></tr>
+<tr><td><span class="sw" style="background:#270000"></span></td><td>0,100,39</td><td>39,0,0</td><td>270000</td><td>186</td><td>1.2758</td></tr>
+<tr><td><span class="sw" style="background:#280000"></span></td><td>0,100,40</td><td>40,0,0</td><td>280000</td><td>188</td><td>1.2936</td></tr>
+<tr><td><span class="sw" style="background:#290000"></span></td><td>0,100,41</td><td>41,0,0</td><td>290000</td><td>191</td><td>1.3114</td></tr>
+<tr><td><span class="sw" style="background:#2A0000"></span></td><td>0,100,42</td><td>42,0,0</td><td>2A0000</td><td>193</td><td>1.3292</td></tr>
+<tr><td><span class="sw" style="background:#2B0000"></span></td><td>0,100,43</td><td>43,0,0</td><td>2B0000</td><td>196</td><td>1.3470</td></tr>
+<tr><td><span class="sw" style="background:#2C0000"></span></td><td>0,100,44</td><td>44,0,0</td><td>2C0000</td><td>198</td><td>1.3649</td></tr>
+<tr><td><span class="sw" style="background:#2D0000"></span></td><td>0,100,45</td><td>45,0,0</td><td>2D0000</td><td>201</td><td>1.3827</td></tr>
+<tr><td><span class="sw" style="background:#2E0000"></span></td><td>0,100,46</td><td>46,0,0</td><td>2E0000</td><td>203</td><td>1.4005</td></tr>
+<tr><td><span class="sw" style="background:#2F0000"></span></td><td>0,100,47</td><td>47,0,0</td><td>2F0000</td><td>206</td><td>1.4183</td></tr>
+<tr><td><span class="sw" style="background:#300000"></span></td><td>0,100,48</td><td>48,0,0</td><td>300000</td><td>209</td><td>1.4361</td></tr>
+<tr><td><span class="sw" style="background:#310000"></span></td><td>0,100,49</td><td>49,0,0</td><td>310000</td><td>211</td><td>1.4539</td></tr>
+<tr><td><span class="sw" style="background:#320000"></span></td><td>0,100,50</td><td>50,0,0</td><td>320000</td><td>214</td><td>1.4717</td></tr>
+<tr><td><span class="sw" style="background:#330000"></span></td><td>0,100,51</td><td>51,0,0</td><td>330000</td><td>216</td><td>1.4895</td></tr>
+<tr><td><span class="sw" style="background:#340000"></span></td><td>0,100,52</td><td>52,0,0</td><td>340000</td><td>219</td><td>1.5074</td></tr>
+<tr><td><span class="sw" style="background:#350000"></span></td><td>0,100,53</td><td>53,0,0</td><td>350000</td><td>222</td><td>1.5252</td></tr>
+<tr><td><span class="sw" style="background:#360000"></span></td><td>0,100,54</td><td>54,0,0</td><td>360000</td><td>224</td><td>1.5430</td></tr>
+<tr><td><span class="sw" style="background:#370000"></span></td><td>0,100,55</td><td>55,0,0</td><td>370000</td><td>227</td><td>1.5608</td></tr>
+<tr><td><span class="sw" style="background:#380000"></span></td><td>0,100,56</td><td>56,0,0</td><td>380000</td><td>229</td><td>1.5786</td></tr>
+<tr><td><span class="sw" style="background:#390000"></span></td><td>0,100,57</td><td>57,0,0</td><td>390000</td><td>232</td><td>1.5964</td></tr>
+<tr><td><span class="sw" style="background:#3A0000"></span></td><td>0,100,58</td><td>58,0,0</td><td>3A0000</td><td>234</td><td>1.6142</td></tr>
+<tr><td><span class="sw" style="background:#3B0000"></span></td><td>0,100,59</td><td>59,0,0</td><td>3B0000</td><td>237</td><td>1.6321</td></tr>
+<tr><td><span class="sw" style="background:#3C0000"></span></td><td>0,100,60</td><td>60,0,0</td><td>3C0000</td><td>239</td><td>1.6499</td></tr>
+<tr><td><span class="sw" style="background:#3D0000"></span></td><td>0,100,61</td><td>61,0,0</td><td>3D0000</td><td>242</td><td>1.6677</td></tr>
+<tr><td><span class="sw" style="background:#3E0000"></span></td><td>0,100,62</td><td>62,0,0</td><td>3E0000</td><td>245</td><td>1.6855</td></tr>
+<tr><td><span class="sw" style="background:#3F0000"></span></td><td>0,100,63</td><td>63,0,0</td><td>3F0000</td><td>247</td><td>1.7033</td></tr>
+<tr><td><span class="sw" style="background:#400000"></span></td><td>0,100,64</td><td>64,0,0</td><td>400000</td><td>250</td><td>1.7211</td></tr>
+<tr><td><span class="sw" style="background:#410000"></span></td><td>0,100,65</td><td>65,0,0</td><td>410000</td><td>252</td><td>1.7389</td></tr>
+<tr><td><span class="sw" style="background:#420000"></span></td><td>0,100,66</td><td>66,0,0</td><td>420000</td><td>255</td><td>1.7567</td></tr>
+<tr><td><span class="sw" style="background:#430000"></span></td><td>0,100,67</td><td>67,0,0</td><td>430000</td><td>257</td><td>1.7746</td></tr>
+<tr><td><span class="sw" style="background:#440000"></span></td><td>0,100,68</td><td>68,0,0</td><td>440000</td><td>260</td><td>1.7924</td></tr>
+<tr><td><span class="sw" style="background:#450000"></span></td><td>0,100,69</td><td>69,0,0</td><td>450000</td><td>263</td><td>1.8102</td></tr>
+<tr><td><span class="sw" style="background:#460000"></span></td><td>0,100,70</td><td>70,0,0</td><td>460000</td><td>265</td><td>1.8280</td></tr>
+<tr><td><span class="sw" style="background:#470000"></span></td><td>0,100,71</td><td>71,0,0</td><td>470000</td><td>268</td><td>1.8458</td></tr>
+<tr><td><span class="sw" style="background:#480000"></span></td><td>0,100,72</td><td>72,0,0</td><td>480000</td><td>270</td><td>1.8636</td></tr>
+<tr><td><span class="sw" style="background:#490000"></span></td><td>0,100,73</td><td>73,0,0</td><td>490000</td><td>273</td><td>1.8814</td></tr>
+<tr><td><span class="sw" style="background:#4A0000"></span></td><td>0,100,74</td><td>74,0,0</td><td>4A0000</td><td>275</td><td>1.8993</td></tr>
+<tr><td><span class="sw" style="background:#4B0000"></span></td><td>0,100,75</td><td>75,0,0</td><td>4B0000</td><td>278</td><td>1.9171</td></tr>
+<tr><td><span class="sw" style="background:#4C0000"></span></td><td>0,100,76</td><td>76,0,0</td><td>4C0000</td><td>280</td><td>1.9349</td></tr>
+<tr><td><span class="sw" style="background:#4D0000"></span></td><td>0,100,77</td><td>77,0,0</td><td>4D0000</td><td>283</td><td>1.9527</td></tr>
+<tr><td><span class="sw" style="background:#4E0000"></span></td><td>0,100,78</td><td>78,0,0</td><td>4E0000</td><td>286</td><td>1.9705</td></tr>
+<tr><td><span class="sw" style="background:#4F0000"></span></td><td>0,100,79</td><td>79,0,0</td><td>4F0000</td><td>288</td><td>1.9883</td></tr>
+<tr><td><span class="sw" style="background:#500000"></span></td><td>0,100,80</td><td>80,0,0</td><td>500000</td><td>291</td><td>2.0061</td></tr>
+<tr><td><span class="sw" style="background:#510000"></span></td><td>0,100,81</td><td>81,0,0</td><td>510000</td><td>293</td><td>2.0239</td></tr>
+<tr><td><span class="sw" style="background:#520000"></span></td><td>0,100,82</td><td>82,0,0</td><td>520000</td><td>296</td><td>2.0418</td></tr>
+<tr><td><span class="sw" style="background:#530000"></span></td><td>0,100,83</td><td>83,0,0</td><td>530000</td><td>299</td><td>2.0596</td></tr>
+<tr><td><span class="sw" style="background:#540000"></span></td><td>0,100,84</td><td>84,0,0</td><td>540000</td><td>301</td><td>2.0774</td></tr>
+<tr><td><span class="sw" style="background:#550000"></span></td><td>0,100,85</td><td>85,0,0</td><td>550000</td><td>304</td><td>2.0952</td></tr>
+<tr><td><span class="sw" style="background:#560000"></span></td><td>0,100,86</td><td>86,0,0</td><td>560000</td><td>306</td><td>2.1130</td></tr>
+<tr><td><span class="sw" style="background:#570000"></span></td><td>0,100,87</td><td>87,0,0</td><td>570000</td><td>309</td><td>2.1308</td></tr>
+<tr><td><span class="sw" style="background:#580000"></span></td><td>0,100,88</td><td>88,0,0</td><td>580000</td><td>311</td><td>2.1486</td></tr>
+<tr><td><span class="sw" style="background:#590000"></span></td><td>0,100,89</td><td>89,0,0</td><td>590000</td><td>314</td><td>2.1664</td></tr>
+<tr><td><span class="sw" style="background:#5A0000"></span></td><td>0,100,90</td><td>90,0,0</td><td>5A0000</td><td>316</td><td>2.1843</td></tr>
+<tr><td><span class="sw" style="background:#5B0000"></span></td><td>0,100,91</td><td>91,0,0</td><td>5B0000</td><td>319</td><td>2.2021</td></tr>
+<tr><td><span class="sw" style="background:#5C0000"></span></td><td>0,100,92</td><td>92,0,0</td><td>5C0000</td><td>321</td><td>2.2199</td></tr>
+<tr><td><span class="sw" style="background:#5D0000"></span></td><td>0,100,93</td><td>93,0,0</td><td>5D0000</td><td>324</td><td>2.2377</td></tr>
+<tr><td><span class="sw" style="background:#5E0000"></span></td><td>0,100,94</td><td>94,0,0</td><td>5E0000</td><td>327</td><td>2.2555</td></tr>
+<tr><td><span class="sw" style="background:#5F0000"></span></td><td>0,100,95</td><td>95,0,0</td><td>5F0000</td><td>329</td><td>2.2733</td></tr>
+<tr><td><span class="sw" style="background:#600000"></span></td><td>0,100,96</td><td>96,0,0</td><td>600000</td><td>332</td><td>2.2911</td></tr>
+<tr><td><span class="sw" style="background:#610000"></span></td><td>0,100,97</td><td>97,0,0</td><td>610000</td><td>334</td><td>2.3090</td></tr>
+<tr><td><span class="sw" style="background:#620000"></span></td><td>0,100,98</td><td>98,0,0</td><td>620000</td><td>337</td><td>2.3268</td></tr>
+<tr><td><span class="sw" style="background:#630000"></span></td><td>0,100,99</td><td>99,0,0</td><td>630000</td><td>340</td><td>2.3446</td></tr>
+<tr><td><span class="sw" style="background:#640000"></span></td><td>0,100,100</td><td>100,0,0</td><td>640000</td><td>342</td><td>2.3624</td></tr>
+<tr><td><span class="sw" style="background:#650000"></span></td><td>0,100,101</td><td>101,0,0</td><td>650000</td><td>345</td><td>2.3802</td></tr>
+<tr><td><span class="sw" style="background:#660000"></span></td><td>0,100,102</td><td>102,0,0</td><td>660000</td><td>347</td><td>2.3980</td></tr>
+<tr><td><span class="sw" style="background:#670000"></span></td><td>0,100,103</td><td>103,0,0</td><td>670000</td><td>350</td><td>2.4158</td></tr>
+<tr><td><span class="sw" style="background:#680000"></span></td><td>0,100,104</td><td>104,0,0</td><td>680000</td><td>352</td><td>2.4336</td></tr>
+<tr><td><span class="sw" style="background:#690000"></span></td><td>0,100,105</td><td>105,0,0</td><td>690000</td><td>357</td><td>2.4515</td></tr>
+<tr><td><span class="sw" style="background:#6A0000"></span></td><td>0,100,106</td><td>106,0,0</td><td>6A0000</td><td>360</td><td>2.4693</td></tr>
+<tr><td><span class="sw" style="background:#6B0000"></span></td><td>0,100,107</td><td>107,0,0</td><td>6B0000</td><td>363</td><td>2.4871</td></tr>
+<tr><td><span class="sw" style="background:#6C0000"></span></td><td>0,100,108</td><td>108,0,0</td><td>6C0000</td><td>365</td><td>2.5049</td></tr>
+<tr><td><span class="sw" style="background:#6D0000"></span></td><td>0,100,109</td><td>109,0,0</td><td>6D0000</td><td>368</td><td>2.5227</td></tr>
+<tr><td><span class="sw" style="background:#6E0000"></span></td><td>0,100,110</td><td>110,0,0</td><td>6E0000</td><td>370</td><td>2.5405</td></tr>
+<tr><td><span class="sw" style="background:#6F0000"></span></td><td>0,100,111</td><td>111,0,0</td><td>6F0000</td><td>373</td><td>2.5583</td></tr>
+<tr><td><span class="sw" style="background:#700000"></span></td><td>0,100,112</td><td>112,0,0</td><td>700000</td><td>375</td><td>2.5761</td></tr>
+<tr><td><span class="sw" style="background:#710000"></span></td><td>0,100,113</td><td>113,0,0</td><td>710000</td><td>378</td><td>2.5940</td></tr>
+<tr><td><span class="sw" style="background:#720000"></span></td><td>0,100,114</td><td>114,0,0</td><td>720000</td><td>380</td><td>2.6118</td></tr>
+<tr><td><span class="sw" style="background:#730000"></span></td><td>0,100,115</td><td>115,0,0</td><td>730000</td><td>383</td><td>2.6296</td></tr>
+<tr><td><span class="sw" style="background:#740000"></span></td><td>0,100,116</td><td>116,0,0</td><td>740000</td><td>386</td><td>2.6474</td></tr>
+<tr><td><span class="sw" style="background:#750000"></span></td><td>0,100,117</td><td>117,0,0</td><td>750000</td><td>388</td><td>2.6652</td></tr>
+<tr><td><span class="sw" style="background:#760000"></span></td><td>0,100,118</td><td>118,0,0</td><td>760000</td><td>391</td><td>2.6830</td></tr>
+<tr><td><span class="sw" style="background:#770000"></span></td><td>0,100,119</td><td>119,0,0</td><td>770000</td><td>393</td><td>2.7008</td></tr>
+<tr><td><span class="sw" style="background:#780000"></span></td><td>0,100,120</td><td>120,0,0</td><td>780000</td><td>396</td><td>2.7187</td></tr>
+<tr><td><span class="sw" style="background:#790000"></span></td><td>0,100,121</td><td>121,0,0</td><td>790000</td><td>398</td><td>2.7365</td></tr>
+<tr><td><span class="sw" style="background:#7A0000"></span></td><td>0,100,122</td><td>122,0,0</td><td>7A0000</td><td>400</td><td>2.7543</td></tr>
+<tr><td><span class="sw" style="background:#7B0000"></span></td><td>0,100,123</td><td>123,0,0</td><td>7B0000</td><td>403</td><td>2.7721</td></tr>
+<tr><td><span class="sw" style="background:#7C0000"></span></td><td>0,100,124</td><td>124,0,0</td><td>7C0000</td><td>406</td><td>2.7899</td></tr>
+<tr><td><span class="sw" style="background:#7D0000"></span></td><td>0,100,125</td><td>125,0,0</td><td>7D0000</td><td>409</td><td>2.8077</td></tr>
+<tr><td><span class="sw" style="background:#7E0000"></span></td><td>0,100,126</td><td>126,0,0</td><td>7E0000</td><td>411</td><td>2.8255</td></tr>
+<tr><td><span class="sw" style="background:#7F0000"></span></td><td>0,100,127</td><td>127,0,0</td><td>7F0000</td><td>414</td><td>2.8433</td></tr>
+<tr><td><span class="sw" style="background:#800000"></span></td><td>0,100,128</td><td>128,0,0</td><td>800000</td><td>417</td><td>2.8612</td></tr>
+<tr><td><span class="sw" style="background:#810000"></span></td><td>0,100,129</td><td>129,0,0</td><td>810000</td><td>419</td><td>2.8790</td></tr>
+<tr><td><span class="sw" style="background:#820000"></span></td><td>0,100,130</td><td>130,0,0</td><td>820000</td><td>422</td><td>2.8968</td></tr>
+<tr><td><span class="sw" style="background:#830000"></span></td><td>0,100,131</td><td>131,0,0</td><td>830000</td><td>424</td><td>2.9146</td></tr>
+<tr><td><span class="sw" style="background:#840000"></span></td><td>0,100,132</td><td>132,0,0</td><td>840000</td><td>427</td><td>2.9324</td></tr>
+<tr><td><span class="sw" style="background:#850000"></span></td><td>0,100,133</td><td>133,0,0</td><td>850000</td><td>429</td><td>2.9502</td></tr>
+<tr><td><span class="sw" style="background:#860000"></span></td><td>0,100,134</td><td>134,0,0</td><td>860000</td><td>432</td><td>2.9680</td></tr>
+<tr><td><span class="sw" style="background:#870000"></span></td><td>0,100,135</td><td>135,0,0</td><td>870000</td><td>434</td><td>2.9859</td></tr>
+<tr><td><span class="sw" style="background:#880000"></span></td><td>0,100,136</td><td>136,0,0</td><td>880000</td><td>437</td><td>3.0037</td></tr>
+<tr><td><span class="sw" style="background:#890000"></span></td><td>0,100,137</td><td>137,0,0</td><td>890000</td><td>439</td><td>3.0215</td></tr>
+<tr><td><span class="sw" style="background:#8A0000"></span></td><td>0,100,138</td><td>138,0,0</td><td>8A0000</td><td>440</td><td>3.0393</td></tr>
+<tr><td><span class="sw" style="background:#8B0000"></span></td><td>0,100,139</td><td>139,0,0</td><td>8B0000</td><td>442</td><td>3.0571</td></tr>
+<tr><td><span class="sw" style="background:#8C0000"></span></td><td>0,100,140</td><td>140,0,0</td><td>8C0000</td><td>445</td><td>3.0749</td></tr>
+<tr><td><span class="sw" style="background:#8D0000"></span></td><td>0,100,141</td><td>141,0,0</td><td>8D0000</td><td>447</td><td>3.0927</td></tr>
+<tr><td><span class="sw" style="background:#8E0000"></span></td><td>0,100,142</td><td>142,0,0</td><td>8E0000</td><td>450</td><td>3.1105</td></tr>
+<tr><td><span class="sw" style="background:#8F0000"></span></td><td>0,100,143</td><td>143,0,0</td><td>8F0000</td><td>452</td><td>3.1284</td></tr>
+<tr><td><span class="sw" style="background:#900000"></span></td><td>0,100,144</td><td>144,0,0</td><td>900000</td><td>455</td><td>3.1462</td></tr>
+<tr><td><span class="sw" style="background:#910000"></span></td><td>0,100,145</td><td>145,0,0</td><td>910000</td><td>460</td><td>3.1640</td></tr>
+<tr><td><span class="sw" style="background:#920000"></span></td><td>0,100,146</td><td>146,0,0</td><td>920000</td><td>463</td><td>3.1818</td></tr>
+<tr><td><span class="sw" style="background:#930000"></span></td><td>0,100,147</td><td>147,0,0</td><td>930000</td><td>465</td><td>3.1996</td></tr>
+<tr><td><span class="sw" style="background:#940000"></span></td><td>0,100,148</td><td>148,0,0</td><td>940000</td><td>468</td><td>3.2174</td></tr>
+<tr><td><span class="sw" style="background:#950000"></span></td><td>0,100,149</td><td>149,0,0</td><td>950000</td><td>470</td><td>3.2352</td></tr>
+<tr><td><span class="sw" style="background:#960000"></span></td><td>0,100,150</td><td>150,0,0</td><td>960000</td><td>473</td><td>3.2530</td></tr>
+<tr><td><span class="sw" style="background:#970000"></span></td><td>0,100,151</td><td>151,0,0</td><td>970000</td><td>475</td><td>3.2709</td></tr>
+<tr><td><span class="sw" style="background:#980000"></span></td><td>0,100,152</td><td>152,0,0</td><td>980000</td><td>478</td><td>3.2887</td></tr>
+<tr><td><span class="sw" style="background:#990000"></span></td><td>0,100,153</td><td>153,0,0</td><td>990000</td><td>481</td><td>3.3065</td></tr>
+<tr><td><span class="sw" style="background:#9A0000"></span></td><td>0,100,154</td><td>154,0,0</td><td>9A0000</td><td>483</td><td>3.3243</td></tr>
+<tr><td><span class="sw" style="background:#9B0000"></span></td><td>0,100,155</td><td>155,0,0</td><td>9B0000</td><td>486</td><td>3.3421</td></tr>
+<tr><td><span class="sw" style="background:#9C0000"></span></td><td>0,100,156</td><td>156,0,0</td><td>9C0000</td><td>488</td><td>3.3599</td></tr>
+<tr><td><span class="sw" style="background:#9D0000"></span></td><td>0,100,157</td><td>157,0,0</td><td>9D0000</td><td>491</td><td>3.3777</td></tr>
+<tr><td><span class="sw" style="background:#9E0000"></span></td><td>0,100,158</td><td>158,0,0</td><td>9E0000</td><td>493</td><td>3.3956</td></tr>
+<tr><td><span class="sw" style="background:#9F0000"></span></td><td>0,100,159</td><td>159,0,0</td><td>9F0000</td><td>496</td><td>3.4134</td></tr>
+<tr><td><span class="sw" style="background:#A00000"></span></td><td>0,100,160</td><td>160,0,0</td><td>A00000</td><td>499</td><td>3.4312</td></tr>
+<tr><td><span class="sw" style="background:#A10000"></span></td><td>0,100,161</td><td>161,0,0</td><td>A10000</td><td>501</td><td>3.4490</td></tr>
+<tr><td><span class="sw" style="background:#A20000"></span></td><td>0,100,162</td><td>162,0,0</td><td>A20000</td><td>504</td><td>3.4668</td></tr>
+<tr><td><span class="sw" style="background:#A30000"></span></td><td>0,100,163</td><td>163,0,0</td><td>A30000</td><td>507</td><td>3.4846</td></tr>
+<tr><td><span class="sw" style="background:#A40000"></span></td><td>0,100,164</td><td>164,0,0</td><td>A40000</td><td>509</td><td>3.5024</td></tr>
+<tr><td><span class="sw" style="background:#A50000"></span></td><td>0,100,165</td><td>165,0,0</td><td>A50000</td><td>511</td><td>3.5202</td></tr>
+<tr><td><span class="sw" style="background:#A60000"></span></td><td>0,100,166</td><td>166,0,0</td><td>A60000</td><td>514</td><td>3.5381</td></tr>
+<tr><td><span class="sw" style="background:#A70000"></span></td><td>0,100,167</td><td>167,0,0</td><td>A70000</td><td>517</td><td>3.5559</td></tr>
+<tr><td><span class="sw" style="background:#A80000"></span></td><td>0,100,168</td><td>168,0,0</td><td>A80000</td><td>519</td><td>3.5737</td></tr>
+<tr><td><span class="sw" style="background:#A90000"></span></td><td>0,100,169</td><td>169,0,0</td><td>A90000</td><td>522</td><td>3.5915</td></tr>
+<tr><td><span class="sw" style="background:#AA0000"></span></td><td>0,100,170</td><td>170,0,0</td><td>AA0000</td><td>524</td><td>3.6093</td></tr>
+<tr><td><span class="sw" style="background:#AB0000"></span></td><td>0,100,171</td><td>171,0,0</td><td>AB0000</td><td>527</td><td>3.6271</td></tr>
+<tr><td><span class="sw" style="background:#AC0000"></span></td><td>0,100,172</td><td>172,0,0</td><td>AC0000</td><td>530</td><td>3.6449</td></tr>
+<tr><td><span class="sw" style="background:#AD0000"></span></td><td>0,100,173</td><td>173,0,0</td><td>AD0000</td><td>532</td><td>3.6627</td></tr>
+<tr><td><span class="sw" style="background:#AE0000"></span></td><td>0,100,174</td><td>174,0,0</td><td>AE0000</td><td>535</td><td>3.6806</td></tr>
+<tr><td><span class="sw" style="background:#AF0000"></span></td><td>0,100,175</td><td>175,0,0</td><td>AF0000</td><td>538</td><td>3.6984</td></tr>
+<tr><td><span class="sw" style="background:#B00000"></span></td><td>0,100,176</td><td>176,0,0</td><td>B00000</td><td>540</td><td>3.7162</td></tr>
+<tr><td><span class="sw" style="background:#B10000"></span></td><td>0,100,177</td><td>177,0,0</td><td>B10000</td><td>543</td><td>3.7340</td></tr>
+<tr><td><span class="sw" style="background:#B20000"></span></td><td>0,100,178</td><td>178,0,0</td><td>B20000</td><td>545</td><td>3.7518</td></tr>
+<tr><td><span class="sw" style="background:#B30000"></span></td><td>0,100,179</td><td>179,0,0</td><td>B30000</td><td>548</td><td>3.7696</td></tr>
+<tr><td><span class="sw" style="background:#B40000"></span></td><td>0,100,180</td><td>180,0,0</td><td>B40000</td><td>551</td><td>3.7874</td></tr>
+<tr><td><span class="sw" style="background:#B50000"></span></td><td>0,100,181</td><td>181,0,0</td><td>B50000</td><td>553</td><td>3.8053</td></tr>
+<tr><td><span class="sw" style="background:#B60000"></span></td><td>0,100,182</td><td>182,0,0</td><td>B60000</td><td>556</td><td>3.8231</td></tr>
+<tr><td><span class="sw" style="background:#B70000"></span></td><td>0,100,183</td><td>183,0,0</td><td>B70000</td><td>558</td><td>3.8409</td></tr>
+<tr><td><span class="sw" style="background:#B80000"></span></td><td>0,100,184</td><td>184,0,0</td><td>B80000</td><td>561</td><td>3.8587</td></tr>
+<tr><td><span class="sw" style="background:#B90000"></span></td><td>0,100,185</td><td>185,0,0</td><td>B90000</td><td>564</td><td>3.8765</td></tr>
+<tr><td><span class="sw" style="background:#BA0000"></span></td><td>0,100,186</td><td>186,0,0</td><td>BA0000</td><td>566</td><td>3.8943</td></tr>
+<tr><td><span class="sw" style="background:#BB0000"></span></td><td>0,100,187</td><td>187,0,0</td><td>BB0000</td><td>569</td><td>3.9121</td></tr>
+<tr><td><span class="sw" style="background:#BC0000"></span></td><td>0,100,188</td><td>188,0,0</td><td>BC0000</td><td>572</td><td>3.9299</td></tr>
+<tr><td><span class="sw" style="background:#BD0000"></span></td><td>0,100,189</td><td>189,0,0</td><td>BD0000</td><td>574</td><td>3.9478</td></tr>
+<tr><td><span class="sw" style="background:#BE0000"></span></td><td>0,100,190</td><td>190,0,0</td><td>BE0000</td><td>577</td><td>3.9656</td></tr>
+<tr><td><span class="sw" style="background:#BF0000"></span></td><td>0,100,191</td><td>191,0,0</td><td>BF0000</td><td>580</td><td>3.9834</td></tr>
+<tr><td><span class="sw" style="background:#C00000"></span></td><td>0,100,192</td><td>192,0,0</td><td>C00000</td><td>582</td><td>4.0012</td></tr>
+<tr><td><span class="sw" style="background:#C10000"></span></td><td>0,100,193</td><td>193,0,0</td><td>C10000</td><td>585</td><td>4.0190</td></tr>
+<tr><td><span class="sw" style="background:#C20000"></span></td><td>0,100,194</td><td>194,0,0</td><td>C20000</td><td>590</td><td>4.0368</td></tr>
+<tr><td><span class="sw" style="background:#C30000"></span></td><td>0,100,195</td><td>195,0,0</td><td>C30000</td><td>593</td><td>4.0546</td></tr>
+<tr><td><span class="sw" style="background:#C40000"></span></td><td>0,100,196</td><td>196,0,0</td><td>C40000</td><td>595</td><td>4.0724</td></tr>
+<tr><td><span class="sw" style="background:#C50000"></span></td><td>0,100,197</td><td>197,0,0</td><td>C50000</td><td>598</td><td>4.0903</td></tr>
+<tr><td><span class="sw" style="background:#C60000"></span></td><td>0,100,198</td><td>198,0,0</td><td>C60000</td><td>601</td><td>4.1081</td></tr>
+<tr><td><span class="sw" style="background:#C70000"></span></td><td>0,100,199</td><td>199,0,0</td><td>C70000</td><td>603</td><td>4.1259</td></tr>
+<tr><td><span class="sw" style="background:#C80000"></span></td><td>0,100,200</td><td>200,0,0</td><td>C80000</td><td>606</td><td>4.1437</td></tr>
+<tr><td><span class="sw" style="background:#C90000"></span></td><td>0,100,201</td><td>201,0,0</td><td>C90000</td><td>609</td><td>4.1615</td></tr>
+<tr><td><span class="sw" style="background:#CA0000"></span></td><td>0,100,202</td><td>202,0,0</td><td>CA0000</td><td>611</td><td>4.1793</td></tr>
+<tr><td><span class="sw" style="background:#CB0000"></span></td><td>0,100,203</td><td>203,0,0</td><td>CB0000</td><td>614</td><td>4.1971</td></tr>
+<tr><td><span class="sw" style="background:#CC0000"></span></td><td>0,100,204</td><td>204,0,0</td><td>CC0000</td><td>617</td><td>4.2150</td></tr>
+<tr><td><span class="sw" style="background:#CD0000"></span></td><td>0,100,205</td><td>205,0,0</td><td>CD0000</td><td>619</td><td>4.2328</td></tr>
+<tr><td><span class="sw" style="background:#CE0000"></span></td><td>0,100,206</td><td>206,0,0</td><td>CE0000</td><td>622</td><td>4.2506</td></tr>
+<tr><td><span class="sw" style="background:#CF0000"></span></td><td>0,100,207</td><td>207,0,0</td><td>CF0000</td><td>625</td><td>4.2684</td></tr>
+<tr><td><span class="sw" style="background:#D00000"></span></td><td>0,100,208</td><td>208,0,0</td><td>D00000</td><td>627</td><td>4.2862</td></tr>
+<tr><td><span class="sw" style="background:#D10000"></span></td><td>0,100,209</td><td>209,0,0</td><td>D10000</td><td>630</td><td>4.3040</td></tr>
+<tr><td><span class="sw" style="background:#D20000"></span></td><td>0,100,210</td><td>210,0,0</td><td>D20000</td><td>633</td><td>4.3218</td></tr>
+<tr><td><span class="sw" style="background:#D30000"></span></td><td>0,100,211</td><td>211,0,0</td><td>D30000</td><td>635</td><td>4.3396</td></tr>
+<tr><td><span class="sw" style="background:#D40000"></span></td><td>0,100,212</td><td>212,0,0</td><td>D40000</td><td>638</td><td>4.3575</td></tr>
+<tr><td><span class="sw" style="background:#D50000"></span></td><td>0,100,213</td><td>213,0,0</td><td>D50000</td><td>641</td><td>4.3753</td></tr>
+<tr><td><span class="sw" style="background:#D60000"></span></td><td>0,100,214</td><td>214,0,0</td><td>D60000</td><td>643</td><td>4.3931</td></tr>
+<tr><td><span class="sw" style="background:#D70000"></span></td><td>0,100,215</td><td>215,0,0</td><td>D70000</td><td>646</td><td>4.4109</td></tr>
+<tr><td><span class="sw" style="background:#D80000"></span></td><td>0,100,216</td><td>216,0,0</td><td>D80000</td><td>649</td><td>4.4287</td></tr>
+<tr><td><span class="sw" style="background:#D90000"></span></td><td>0,100,217</td><td>217,0,0</td><td>D90000</td><td>651</td><td>4.4465</td></tr>
+<tr><td><span class="sw" style="background:#DA0000"></span></td><td>0,100,218</td><td>218,0,0</td><td>DA0000</td><td>654</td><td>4.4643</td></tr>
+<tr><td><span class="sw" style="background:#DB0000"></span></td><td>0,100,219</td><td>219,0,0</td><td>DB0000</td><td>656</td><td>4.4822</td></tr>
+<tr><td><span class="sw" style="background:#DC0000"></span></td><td>0,100,220</td><td>220,0,0</td><td>DC0000</td><td>659</td><td>4.5000</td></tr>
+<tr><td><span class="sw" style="background:#DD0000"></span></td><td>0,100,221</td><td>221,0,0</td><td>DD0000</td><td>662</td><td>4.5178</td></tr>
+<tr><td><span class="sw" style="background:#DE0000"></span></td><td>0,100,222</td><td>222,0,0</td><td>DE0000</td><td>664</td><td>4.5356</td></tr>
+<tr><td><span class="sw" style="background:#DF0000"></span></td><td>0,100,223</td><td>223,0,0</td><td>DF0000</td><td>667</td><td>4.5534</td></tr>
+<tr><td><span class="sw" style="background:#E00000"></span></td><td>0,100,224</td><td>224,0,0</td><td>E00000</td><td>670</td><td>4.5712</td></tr>
+<tr><td><span class="sw" style="background:#E10000"></span></td><td>0,100,225</td><td>225,0,0</td><td>E10000</td><td>672</td><td>4.5890</td></tr>
+<tr><td><span class="sw" style="background:#E20000"></span></td><td>0,100,226</td><td>226,0,0</td><td>E20000</td><td>677</td><td>4.6068</td></tr>
+<tr><td><span class="sw" style="background:#E30000"></span></td><td>0,100,227</td><td>227,0,0</td><td>E30000</td><td>680</td><td>4.6247</td></tr>
+<tr><td><span class="sw" style="background:#E40000"></span></td><td>0,100,228</td><td>228,0,0</td><td>E40000</td><td>683</td><td>4.6425</td></tr>
+<tr><td><span class="sw" style="background:#E50000"></span></td><td>0,100,229</td><td>229,0,0</td><td>E50000</td><td>685</td><td>4.6603</td></tr>
+<tr><td><span class="sw" style="background:#E60000"></span></td><td>0,100,230</td><td>230,0,0</td><td>E60000</td><td>688</td><td>4.6781</td></tr>
+<tr><td><span class="sw" style="background:#E70000"></span></td><td>0,100,231</td><td>231,0,0</td><td>E70000</td><td>691</td><td>4.6959</td></tr>
+<tr><td><span class="sw" style="background:#E80000"></span></td><td>0,100,232</td><td>232,0,0</td><td>E80000</td><td>693</td><td>4.7137</td></tr>
+<tr><td><span class="sw" style="background:#E90000"></span></td><td>0,100,233</td><td>233,0,0</td><td>E90000</td><td>695</td><td>4.7315</td></tr>
+<tr><td><span class="sw" style="background:#EA0000"></span></td><td>0,100,234</td><td>234,0,0</td><td>EA0000</td><td>699</td><td>4.7493</td></tr>
+<tr><td><span class="sw" style="background:#EB0000"></span></td><td>0,100,235</td><td>235,0,0</td><td>EB0000</td><td>701</td><td>4.7672</td></tr>
+<tr><td><span class="sw" style="background:#EC0000"></span></td><td>0,100,236</td><td>236,0,0</td><td>EC0000</td><td>704</td><td>4.7850</td></tr>
+<tr><td><span class="sw" style="background:#ED0000"></span></td><td>0,100,237</td><td>237,0,0</td><td>ED0000</td><td>706</td><td>4.8028</td></tr>
+<tr><td><span class="sw" style="background:#EE0000"></span></td><td>0,100,238</td><td>238,0,0</td><td>EE0000</td><td>709</td><td>4.8206</td></tr>
+<tr><td><span class="sw" style="background:#EF0000"></span></td><td>0,100,239</td><td>239,0,0</td><td>EF0000</td><td>712</td><td>4.8384</td></tr>
+<tr><td><span class="sw" style="background:#F00000"></span></td><td>0,100,240</td><td>240,0,0</td><td>F00000</td><td>714</td><td>4.8562</td></tr>
+<tr><td><span class="sw" style="background:#F10000"></span></td><td>0,100,241</td><td>241,0,0</td><td>F10000</td><td>717</td><td>4.8740</td></tr>
+<tr><td><span class="sw" style="background:#F20000"></span></td><td>0,100,242</td><td>242,0,0</td><td>F20000</td><td>720</td><td>4.8919</td></tr>
+<tr><td><span class="sw" style="background:#F30000"></span></td><td>0,100,243</td><td>243,0,0</td><td>F30000</td><td>722</td><td>4.9097</td></tr>
+<tr><td><span class="sw" style="background:#F40000"></span></td><td>0,100,244</td><td>244,0,0</td><td>F40000</td><td>725</td><td>4.9275</td></tr>
+<tr><td><span class="sw" style="background:#F50000"></span></td><td>0,100,245</td><td>245,0,0</td><td>F50000</td><td>730</td><td>4.9453</td></tr>
+<tr><td><span class="sw" style="background:#F60000"></span></td><td>0,100,246</td><td>246,0,0</td><td>F60000</td><td>733</td><td>4.9631</td></tr>
+<tr><td><span class="sw" style="background:#F70000"></span></td><td>0,100,247</td><td>247,0,0</td><td>F70000</td><td>736</td><td>4.9809</td></tr>
+<tr><td><span class="sw" style="background:#F80000"></span></td><td>0,100,248</td><td>248,0,0</td><td>F80000</td><td>738</td><td>4.9987</td></tr>
+<tr><td><span class="sw" style="background:#F90000"></span></td><td>0,100,249</td><td>249,0,0</td><td>F90000</td><td>741</td><td>5.0165</td></tr>
+<tr><td><span class="sw" style="background:#FA0000"></span></td><td>0,100,250</td><td>250,0,0</td><td>FA0000</td><td>743</td><td>5.0344</td></tr>
+<tr><td><span class="sw" style="background:#FB0000"></span></td><td>0,100,251</td><td>251,0,0</td><td>FB0000</td><td>749</td><td>5.0522</td></tr>
+<tr><td><span class="sw" style="background:#FC0000"></span></td><td>0,100,252</td><td>252,0,0</td><td>FC0000</td><td></td><td>5.0700</td></tr>
+<tr><td><span class="sw" style="background:#FD0000"></span></td><td>0,100,253</td><td>253,0,0</td><td>FD0000</td><td></td><td>5.0878</td></tr>
+<tr><td><span class="sw" style="background:#FE0000"></span></td><td>0,100,254</td><td>254,0,0</td><td>FE0000</td><td></td><td>5.1056</td></tr>
+<tr><td><span class="sw" style="background:#FF0000"></span></td><td>0,100,255</td><td>255,0,0</td><td>FF0000</td><td>751</td><td>5.1234</td></tr>
+</tbody></table></div>
+</details>
+<details class="data">
+<summary><span class="ramp" style="background:linear-gradient(to right,#000000,#00FF00)"></span>Pure green <span class="count">256 steps, 256 measured</span></summary>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Swatch</th><th>HSV</th><th>RGB</th><th>Hex</th><th>Measured, strip (mA)</th><th>Per LED (mA)</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><td>21845,100,0</td><td>0,0,0</td><td>000000</td><td>86</td><td>0.5811</td></tr>
+<tr><td><span class="sw" style="background:#000100"></span></td><td>21845,100,1</td><td>0,1,0</td><td>000100</td><td>88</td><td>0.5983</td></tr>
+<tr><td><span class="sw" style="background:#000200"></span></td><td>21845,100,2</td><td>0,2,0</td><td>000200</td><td>91</td><td>0.6155</td></tr>
+<tr><td><span class="sw" style="background:#000300"></span></td><td>21845,100,3</td><td>0,3,0</td><td>000300</td><td>93</td><td>0.6327</td></tr>
+<tr><td><span class="sw" style="background:#000400"></span></td><td>21845,100,4</td><td>0,4,0</td><td>000400</td><td>96</td><td>0.6499</td></tr>
+<tr><td><span class="sw" style="background:#000500"></span></td><td>21845,100,5</td><td>0,5,0</td><td>000500</td><td>98</td><td>0.6671</td></tr>
+<tr><td><span class="sw" style="background:#000600"></span></td><td>21845,100,6</td><td>0,6,0</td><td>000600</td><td>101</td><td>0.6843</td></tr>
+<tr><td><span class="sw" style="background:#000700"></span></td><td>21845,100,7</td><td>0,7,0</td><td>000700</td><td>103</td><td>0.7015</td></tr>
+<tr><td><span class="sw" style="background:#000800"></span></td><td>21845,100,8</td><td>0,8,0</td><td>000800</td><td>106</td><td>0.7187</td></tr>
+<tr><td><span class="sw" style="background:#000900"></span></td><td>21845,100,9</td><td>0,9,0</td><td>000900</td><td>109</td><td>0.7359</td></tr>
+<tr><td><span class="sw" style="background:#000A00"></span></td><td>21845,100,10</td><td>0,10,0</td><td>000A00</td><td>111</td><td>0.7532</td></tr>
+<tr><td><span class="sw" style="background:#000B00"></span></td><td>21845,100,11</td><td>0,11,0</td><td>000B00</td><td>114</td><td>0.7704</td></tr>
+<tr><td><span class="sw" style="background:#000C00"></span></td><td>21845,100,12</td><td>0,12,0</td><td>000C00</td><td>116</td><td>0.7876</td></tr>
+<tr><td><span class="sw" style="background:#000D00"></span></td><td>21845,100,13</td><td>0,13,0</td><td>000D00</td><td>119</td><td>0.8048</td></tr>
+<tr><td><span class="sw" style="background:#000E00"></span></td><td>21845,100,14</td><td>0,14,0</td><td>000E00</td><td>122</td><td>0.8220</td></tr>
+<tr><td><span class="sw" style="background:#000F00"></span></td><td>21845,100,15</td><td>0,15,0</td><td>000F00</td><td>124</td><td>0.8392</td></tr>
+<tr><td><span class="sw" style="background:#001000"></span></td><td>21845,100,16</td><td>0,16,0</td><td>001000</td><td>127</td><td>0.8564</td></tr>
+<tr><td><span class="sw" style="background:#001100"></span></td><td>21845,100,17</td><td>0,17,0</td><td>001100</td><td>129</td><td>0.8736</td></tr>
+<tr><td><span class="sw" style="background:#001200"></span></td><td>21845,100,18</td><td>0,18,0</td><td>001200</td><td>132</td><td>0.8908</td></tr>
+<tr><td><span class="sw" style="background:#001300"></span></td><td>21845,100,19</td><td>0,19,0</td><td>001300</td><td>134</td><td>0.9080</td></tr>
+<tr><td><span class="sw" style="background:#001400"></span></td><td>21845,100,20</td><td>0,20,0</td><td>001400</td><td>137</td><td>0.9252</td></tr>
+<tr><td><span class="sw" style="background:#001500"></span></td><td>21845,100,21</td><td>0,21,0</td><td>001500</td><td>140</td><td>0.9424</td></tr>
+<tr><td><span class="sw" style="background:#001600"></span></td><td>21845,100,22</td><td>0,22,0</td><td>001600</td><td>142</td><td>0.9596</td></tr>
+<tr><td><span class="sw" style="background:#001700"></span></td><td>21845,100,23</td><td>0,23,0</td><td>001700</td><td>145</td><td>0.9769</td></tr>
+<tr><td><span class="sw" style="background:#001800"></span></td><td>21845,100,24</td><td>0,24,0</td><td>001800</td><td>147</td><td>0.9941</td></tr>
+<tr><td><span class="sw" style="background:#001900"></span></td><td>21845,100,25</td><td>0,25,0</td><td>001900</td><td>150</td><td>1.0113</td></tr>
+<tr><td><span class="sw" style="background:#001A00"></span></td><td>21845,100,26</td><td>0,26,0</td><td>001A00</td><td>152</td><td>1.0285</td></tr>
+<tr><td><span class="sw" style="background:#001B00"></span></td><td>21845,100,27</td><td>0,27,0</td><td>001B00</td><td>155</td><td>1.0457</td></tr>
+<tr><td><span class="sw" style="background:#001C00"></span></td><td>21845,100,28</td><td>0,28,0</td><td>001C00</td><td>158</td><td>1.0629</td></tr>
+<tr><td><span class="sw" style="background:#001D00"></span></td><td>21845,100,29</td><td>0,29,0</td><td>001D00</td><td>160</td><td>1.0801</td></tr>
+<tr><td><span class="sw" style="background:#001E00"></span></td><td>21845,100,30</td><td>0,30,0</td><td>001E00</td><td>163</td><td>1.0973</td></tr>
+<tr><td><span class="sw" style="background:#001F00"></span></td><td>21845,100,31</td><td>0,31,0</td><td>001F00</td><td>165</td><td>1.1145</td></tr>
+<tr><td><span class="sw" style="background:#002000"></span></td><td>21845,100,32</td><td>0,32,0</td><td>002000</td><td>168</td><td>1.1317</td></tr>
+<tr><td><span class="sw" style="background:#002100"></span></td><td>21845,100,33</td><td>0,33,0</td><td>002100</td><td>171</td><td>1.1489</td></tr>
+<tr><td><span class="sw" style="background:#002200"></span></td><td>21845,100,34</td><td>0,34,0</td><td>002200</td><td>173</td><td>1.1661</td></tr>
+<tr><td><span class="sw" style="background:#002300"></span></td><td>21845,100,35</td><td>0,35,0</td><td>002300</td><td>176</td><td>1.1833</td></tr>
+<tr><td><span class="sw" style="background:#002400"></span></td><td>21845,100,36</td><td>0,36,0</td><td>002400</td><td>178</td><td>1.2005</td></tr>
+<tr><td><span class="sw" style="background:#002500"></span></td><td>21845,100,37</td><td>0,37,0</td><td>002500</td><td>181</td><td>1.2178</td></tr>
+<tr><td><span class="sw" style="background:#002600"></span></td><td>21845,100,38</td><td>0,38,0</td><td>002600</td><td>183</td><td>1.2350</td></tr>
+<tr><td><span class="sw" style="background:#002700"></span></td><td>21845,100,39</td><td>0,39,0</td><td>002700</td><td>186</td><td>1.2522</td></tr>
+<tr><td><span class="sw" style="background:#002800"></span></td><td>21845,100,40</td><td>0,40,0</td><td>002800</td><td>189</td><td>1.2694</td></tr>
+<tr><td><span class="sw" style="background:#002900"></span></td><td>21845,100,41</td><td>0,41,0</td><td>002900</td><td>191</td><td>1.2866</td></tr>
+<tr><td><span class="sw" style="background:#002A00"></span></td><td>21845,100,42</td><td>0,42,0</td><td>002A00</td><td>194</td><td>1.3038</td></tr>
+<tr><td><span class="sw" style="background:#002B00"></span></td><td>21845,100,43</td><td>0,43,0</td><td>002B00</td><td>196</td><td>1.3210</td></tr>
+<tr><td><span class="sw" style="background:#002C00"></span></td><td>21845,100,44</td><td>0,44,0</td><td>002C00</td><td>199</td><td>1.3382</td></tr>
+<tr><td><span class="sw" style="background:#002D00"></span></td><td>21845,100,45</td><td>0,45,0</td><td>002D00</td><td>202</td><td>1.3554</td></tr>
+<tr><td><span class="sw" style="background:#002E00"></span></td><td>21845,100,46</td><td>0,46,0</td><td>002E00</td><td>204</td><td>1.3726</td></tr>
+<tr><td><span class="sw" style="background:#002F00"></span></td><td>21845,100,47</td><td>0,47,0</td><td>002F00</td><td>207</td><td>1.3898</td></tr>
+<tr><td><span class="sw" style="background:#003000"></span></td><td>21845,100,48</td><td>0,48,0</td><td>003000</td><td>209</td><td>1.4070</td></tr>
+<tr><td><span class="sw" style="background:#003100"></span></td><td>21845,100,49</td><td>0,49,0</td><td>003100</td><td>212</td><td>1.4242</td></tr>
+<tr><td><span class="sw" style="background:#003200"></span></td><td>21845,100,50</td><td>0,50,0</td><td>003200</td><td>214</td><td>1.4415</td></tr>
+<tr><td><span class="sw" style="background:#003300"></span></td><td>21845,100,51</td><td>0,51,0</td><td>003300</td><td>217</td><td>1.4587</td></tr>
+<tr><td><span class="sw" style="background:#003400"></span></td><td>21845,100,52</td><td>0,52,0</td><td>003400</td><td>220</td><td>1.4759</td></tr>
+<tr><td><span class="sw" style="background:#003500"></span></td><td>21845,100,53</td><td>0,53,0</td><td>003500</td><td>222</td><td>1.4931</td></tr>
+<tr><td><span class="sw" style="background:#003600"></span></td><td>21845,100,54</td><td>0,54,0</td><td>003600</td><td>225</td><td>1.5103</td></tr>
+<tr><td><span class="sw" style="background:#003700"></span></td><td>21845,100,55</td><td>0,55,0</td><td>003700</td><td>227</td><td>1.5275</td></tr>
+<tr><td><span class="sw" style="background:#003800"></span></td><td>21845,100,56</td><td>0,56,0</td><td>003800</td><td>230</td><td>1.5447</td></tr>
+<tr><td><span class="sw" style="background:#003900"></span></td><td>21845,100,57</td><td>0,57,0</td><td>003900</td><td>232</td><td>1.5619</td></tr>
+<tr><td><span class="sw" style="background:#003A00"></span></td><td>21845,100,58</td><td>0,58,0</td><td>003A00</td><td>235</td><td>1.5791</td></tr>
+<tr><td><span class="sw" style="background:#003B00"></span></td><td>21845,100,59</td><td>0,59,0</td><td>003B00</td><td>238</td><td>1.5963</td></tr>
+<tr><td><span class="sw" style="background:#003C00"></span></td><td>21845,100,60</td><td>0,60,0</td><td>003C00</td><td>240</td><td>1.6135</td></tr>
+<tr><td><span class="sw" style="background:#003D00"></span></td><td>21845,100,61</td><td>0,61,0</td><td>003D00</td><td>243</td><td>1.6307</td></tr>
+<tr><td><span class="sw" style="background:#003E00"></span></td><td>21845,100,62</td><td>0,62,0</td><td>003E00</td><td>245</td><td>1.6479</td></tr>
+<tr><td><span class="sw" style="background:#003F00"></span></td><td>21845,100,63</td><td>0,63,0</td><td>003F00</td><td>248</td><td>1.6652</td></tr>
+<tr><td><span class="sw" style="background:#004000"></span></td><td>21845,100,64</td><td>0,64,0</td><td>004000</td><td>250</td><td>1.6824</td></tr>
+<tr><td><span class="sw" style="background:#004100"></span></td><td>21845,100,65</td><td>0,65,0</td><td>004100</td><td>253</td><td>1.6996</td></tr>
+<tr><td><span class="sw" style="background:#004200"></span></td><td>21845,100,66</td><td>0,66,0</td><td>004200</td><td>256</td><td>1.7168</td></tr>
+<tr><td><span class="sw" style="background:#004300"></span></td><td>21845,100,67</td><td>0,67,0</td><td>004300</td><td>258</td><td>1.7340</td></tr>
+<tr><td><span class="sw" style="background:#004400"></span></td><td>21845,100,68</td><td>0,68,0</td><td>004400</td><td>261</td><td>1.7512</td></tr>
+<tr><td><span class="sw" style="background:#004500"></span></td><td>21845,100,69</td><td>0,69,0</td><td>004500</td><td>263</td><td>1.7684</td></tr>
+<tr><td><span class="sw" style="background:#004600"></span></td><td>21845,100,70</td><td>0,70,0</td><td>004600</td><td>266</td><td>1.7856</td></tr>
+<tr><td><span class="sw" style="background:#004700"></span></td><td>21845,100,71</td><td>0,71,0</td><td>004700</td><td>268</td><td>1.8028</td></tr>
+<tr><td><span class="sw" style="background:#004800"></span></td><td>21845,100,72</td><td>0,72,0</td><td>004800</td><td>271</td><td>1.8200</td></tr>
+<tr><td><span class="sw" style="background:#004900"></span></td><td>21845,100,73</td><td>0,73,0</td><td>004900</td><td>274</td><td>1.8372</td></tr>
+<tr><td><span class="sw" style="background:#004A00"></span></td><td>21845,100,74</td><td>0,74,0</td><td>004A00</td><td>276</td><td>1.8544</td></tr>
+<tr><td><span class="sw" style="background:#004B00"></span></td><td>21845,100,75</td><td>0,75,0</td><td>004B00</td><td>279</td><td>1.8716</td></tr>
+<tr><td><span class="sw" style="background:#004C00"></span></td><td>21845,100,76</td><td>0,76,0</td><td>004C00</td><td>280</td><td>1.8888</td></tr>
+<tr><td><span class="sw" style="background:#004D00"></span></td><td>21845,100,77</td><td>0,77,0</td><td>004D00</td><td>284</td><td>1.9061</td></tr>
+<tr><td><span class="sw" style="background:#004E00"></span></td><td>21845,100,78</td><td>0,78,0</td><td>004E00</td><td>286</td><td>1.9233</td></tr>
+<tr><td><span class="sw" style="background:#004F00"></span></td><td>21845,100,79</td><td>0,79,0</td><td>004F00</td><td>289</td><td>1.9405</td></tr>
+<tr><td><span class="sw" style="background:#005000"></span></td><td>21845,100,80</td><td>0,80,0</td><td>005000</td><td>292</td><td>1.9577</td></tr>
+<tr><td><span class="sw" style="background:#005100"></span></td><td>21845,100,81</td><td>0,81,0</td><td>005100</td><td>294</td><td>1.9749</td></tr>
+<tr><td><span class="sw" style="background:#005200"></span></td><td>21845,100,82</td><td>0,82,0</td><td>005200</td><td>297</td><td>1.9921</td></tr>
+<tr><td><span class="sw" style="background:#005300"></span></td><td>21845,100,83</td><td>0,83,0</td><td>005300</td><td>299</td><td>2.0093</td></tr>
+<tr><td><span class="sw" style="background:#005400"></span></td><td>21845,100,84</td><td>0,84,0</td><td>005400</td><td>302</td><td>2.0265</td></tr>
+<tr><td><span class="sw" style="background:#005500"></span></td><td>21845,100,85</td><td>0,85,0</td><td>005500</td><td>305</td><td>2.0437</td></tr>
+<tr><td><span class="sw" style="background:#005600"></span></td><td>21845,100,86</td><td>0,86,0</td><td>005600</td><td>307</td><td>2.0609</td></tr>
+<tr><td><span class="sw" style="background:#005700"></span></td><td>21845,100,87</td><td>0,87,0</td><td>005700</td><td>310</td><td>2.0781</td></tr>
+<tr><td><span class="sw" style="background:#005800"></span></td><td>21845,100,88</td><td>0,88,0</td><td>005800</td><td>312</td><td>2.0953</td></tr>
+<tr><td><span class="sw" style="background:#005900"></span></td><td>21845,100,89</td><td>0,89,0</td><td>005900</td><td>315</td><td>2.1125</td></tr>
+<tr><td><span class="sw" style="background:#005A00"></span></td><td>21845,100,90</td><td>0,90,0</td><td>005A00</td><td>317</td><td>2.1298</td></tr>
+<tr><td><span class="sw" style="background:#005B00"></span></td><td>21845,100,91</td><td>0,91,0</td><td>005B00</td><td>320</td><td>2.1470</td></tr>
+<tr><td><span class="sw" style="background:#005C00"></span></td><td>21845,100,92</td><td>0,92,0</td><td>005C00</td><td>322</td><td>2.1642</td></tr>
+<tr><td><span class="sw" style="background:#005D00"></span></td><td>21845,100,93</td><td>0,93,0</td><td>005D00</td><td>325</td><td>2.1814</td></tr>
+<tr><td><span class="sw" style="background:#005E00"></span></td><td>21845,100,94</td><td>0,94,0</td><td>005E00</td><td>328</td><td>2.1986</td></tr>
+<tr><td><span class="sw" style="background:#005F00"></span></td><td>21845,100,95</td><td>0,95,0</td><td>005F00</td><td>330</td><td>2.2158</td></tr>
+<tr><td><span class="sw" style="background:#006000"></span></td><td>21845,100,96</td><td>0,96,0</td><td>006000</td><td>333</td><td>2.2330</td></tr>
+<tr><td><span class="sw" style="background:#006100"></span></td><td>21845,100,97</td><td>0,97,0</td><td>006100</td><td>335</td><td>2.2502</td></tr>
+<tr><td><span class="sw" style="background:#006200"></span></td><td>21845,100,98</td><td>0,98,0</td><td>006200</td><td>338</td><td>2.2674</td></tr>
+<tr><td><span class="sw" style="background:#006300"></span></td><td>21845,100,99</td><td>0,99,0</td><td>006300</td><td>340</td><td>2.2846</td></tr>
+<tr><td><span class="sw" style="background:#006400"></span></td><td>21845,100,100</td><td>0,100,0</td><td>006400</td><td>343</td><td>2.3018</td></tr>
+<tr><td><span class="sw" style="background:#006500"></span></td><td>21845,100,101</td><td>0,101,0</td><td>006500</td><td>346</td><td>2.3190</td></tr>
+<tr><td><span class="sw" style="background:#006600"></span></td><td>21845,100,102</td><td>0,102,0</td><td>006600</td><td>348</td><td>2.3362</td></tr>
+<tr><td><span class="sw" style="background:#006700"></span></td><td>21845,100,103</td><td>0,103,0</td><td>006700</td><td>351</td><td>2.3534</td></tr>
+<tr><td><span class="sw" style="background:#006800"></span></td><td>21845,100,104</td><td>0,104,0</td><td>006800</td><td>354</td><td>2.3707</td></tr>
+<tr><td><span class="sw" style="background:#006900"></span></td><td>21845,100,105</td><td>0,105,0</td><td>006900</td><td>356</td><td>2.3879</td></tr>
+<tr><td><span class="sw" style="background:#006A00"></span></td><td>21845,100,106</td><td>0,106,0</td><td>006A00</td><td>359</td><td>2.4051</td></tr>
+<tr><td><span class="sw" style="background:#006B00"></span></td><td>21845,100,107</td><td>0,107,0</td><td>006B00</td><td>360</td><td>2.4223</td></tr>
+<tr><td><span class="sw" style="background:#006C00"></span></td><td>21845,100,108</td><td>0,108,0</td><td>006C00</td><td>364</td><td>2.4395</td></tr>
+<tr><td><span class="sw" style="background:#006D00"></span></td><td>21845,100,109</td><td>0,109,0</td><td>006D00</td><td>366</td><td>2.4567</td></tr>
+<tr><td><span class="sw" style="background:#006E00"></span></td><td>21845,100,110</td><td>0,110,0</td><td>006E00</td><td>369</td><td>2.4739</td></tr>
+<tr><td><span class="sw" style="background:#006F00"></span></td><td>21845,100,111</td><td>0,111,0</td><td>006F00</td><td>371</td><td>2.4911</td></tr>
+<tr><td><span class="sw" style="background:#007000"></span></td><td>21845,100,112</td><td>0,112,0</td><td>007000</td><td>374</td><td>2.5083</td></tr>
+<tr><td><span class="sw" style="background:#007100"></span></td><td>21845,100,113</td><td>0,113,0</td><td>007100</td><td>377</td><td>2.5255</td></tr>
+<tr><td><span class="sw" style="background:#007200"></span></td><td>21845,100,114</td><td>0,114,0</td><td>007200</td><td>379</td><td>2.5427</td></tr>
+<tr><td><span class="sw" style="background:#007300"></span></td><td>21845,100,115</td><td>0,115,0</td><td>007300</td><td>382</td><td>2.5599</td></tr>
+<tr><td><span class="sw" style="background:#007400"></span></td><td>21845,100,116</td><td>0,116,0</td><td>007400</td><td>384</td><td>2.5771</td></tr>
+<tr><td><span class="sw" style="background:#007500"></span></td><td>21845,100,117</td><td>0,117,0</td><td>007500</td><td>387</td><td>2.5944</td></tr>
+<tr><td><span class="sw" style="background:#007600"></span></td><td>21845,100,118</td><td>0,118,0</td><td>007600</td><td>390</td><td>2.6116</td></tr>
+<tr><td><span class="sw" style="background:#007700"></span></td><td>21845,100,119</td><td>0,119,0</td><td>007700</td><td>392</td><td>2.6288</td></tr>
+<tr><td><span class="sw" style="background:#007800"></span></td><td>21845,100,120</td><td>0,120,0</td><td>007800</td><td>395</td><td>2.6460</td></tr>
+<tr><td><span class="sw" style="background:#007900"></span></td><td>21845,100,121</td><td>0,121,0</td><td>007900</td><td>397</td><td>2.6632</td></tr>
+<tr><td><span class="sw" style="background:#007A00"></span></td><td>21845,100,122</td><td>0,122,0</td><td>007A00</td><td>400</td><td>2.6804</td></tr>
+<tr><td><span class="sw" style="background:#007B00"></span></td><td>21845,100,123</td><td>0,123,0</td><td>007B00</td><td>402</td><td>2.6976</td></tr>
+<tr><td><span class="sw" style="background:#007C00"></span></td><td>21845,100,124</td><td>0,124,0</td><td>007C00</td><td>405</td><td>2.7148</td></tr>
+<tr><td><span class="sw" style="background:#007D00"></span></td><td>21845,100,125</td><td>0,125,0</td><td>007D00</td><td>407</td><td>2.7320</td></tr>
+<tr><td><span class="sw" style="background:#007E00"></span></td><td>21845,100,126</td><td>0,126,0</td><td>007E00</td><td>410</td><td>2.7492</td></tr>
+<tr><td><span class="sw" style="background:#007F00"></span></td><td>21845,100,127</td><td>0,127,0</td><td>007F00</td><td>413</td><td>2.7664</td></tr>
+<tr><td><span class="sw" style="background:#008000"></span></td><td>21845,100,128</td><td>0,128,0</td><td>008000</td><td>415</td><td>2.7836</td></tr>
+<tr><td><span class="sw" style="background:#008100"></span></td><td>21845,100,129</td><td>0,129,0</td><td>008100</td><td>418</td><td>2.8008</td></tr>
+<tr><td><span class="sw" style="background:#008200"></span></td><td>21845,100,130</td><td>0,130,0</td><td>008200</td><td>420</td><td>2.8181</td></tr>
+<tr><td><span class="sw" style="background:#008300"></span></td><td>21845,100,131</td><td>0,131,0</td><td>008300</td><td>423</td><td>2.8353</td></tr>
+<tr><td><span class="sw" style="background:#008400"></span></td><td>21845,100,132</td><td>0,132,0</td><td>008400</td><td>425</td><td>2.8525</td></tr>
+<tr><td><span class="sw" style="background:#008500"></span></td><td>21845,100,133</td><td>0,133,0</td><td>008500</td><td>428</td><td>2.8697</td></tr>
+<tr><td><span class="sw" style="background:#008600"></span></td><td>21845,100,134</td><td>0,134,0</td><td>008600</td><td>431</td><td>2.8869</td></tr>
+<tr><td><span class="sw" style="background:#008700"></span></td><td>21845,100,135</td><td>0,135,0</td><td>008700</td><td>433</td><td>2.9041</td></tr>
+<tr><td><span class="sw" style="background:#008800"></span></td><td>21845,100,136</td><td>0,136,0</td><td>008800</td><td>436</td><td>2.9213</td></tr>
+<tr><td><span class="sw" style="background:#008900"></span></td><td>21845,100,137</td><td>0,137,0</td><td>008900</td><td>438</td><td>2.9385</td></tr>
+<tr><td><span class="sw" style="background:#008A00"></span></td><td>21845,100,138</td><td>0,138,0</td><td>008A00</td><td>441</td><td>2.9557</td></tr>
+<tr><td><span class="sw" style="background:#008B00"></span></td><td>21845,100,139</td><td>0,139,0</td><td>008B00</td><td>443</td><td>2.9729</td></tr>
+<tr><td><span class="sw" style="background:#008C00"></span></td><td>21845,100,140</td><td>0,140,0</td><td>008C00</td><td>446</td><td>2.9901</td></tr>
+<tr><td><span class="sw" style="background:#008D00"></span></td><td>21845,100,141</td><td>0,141,0</td><td>008D00</td><td>449</td><td>3.0073</td></tr>
+<tr><td><span class="sw" style="background:#008E00"></span></td><td>21845,100,142</td><td>0,142,0</td><td>008E00</td><td>451</td><td>3.0245</td></tr>
+<tr><td><span class="sw" style="background:#008F00"></span></td><td>21845,100,143</td><td>0,143,0</td><td>008F00</td><td>454</td><td>3.0417</td></tr>
+<tr><td><span class="sw" style="background:#009000"></span></td><td>21845,100,144</td><td>0,144,0</td><td>009000</td><td>456</td><td>3.0590</td></tr>
+<tr><td><span class="sw" style="background:#009100"></span></td><td>21845,100,145</td><td>0,145,0</td><td>009100</td><td>459</td><td>3.0762</td></tr>
+<tr><td><span class="sw" style="background:#009200"></span></td><td>21845,100,146</td><td>0,146,0</td><td>009200</td><td>461</td><td>3.0934</td></tr>
+<tr><td><span class="sw" style="background:#009300"></span></td><td>21845,100,147</td><td>0,147,0</td><td>009300</td><td>464</td><td>3.1106</td></tr>
+<tr><td><span class="sw" style="background:#009400"></span></td><td>21845,100,148</td><td>0,148,0</td><td>009400</td><td>467</td><td>3.1278</td></tr>
+<tr><td><span class="sw" style="background:#009500"></span></td><td>21845,100,149</td><td>0,149,0</td><td>009500</td><td>469</td><td>3.1450</td></tr>
+<tr><td><span class="sw" style="background:#009600"></span></td><td>21845,100,150</td><td>0,150,0</td><td>009600</td><td>472</td><td>3.1622</td></tr>
+<tr><td><span class="sw" style="background:#009700"></span></td><td>21845,100,151</td><td>0,151,0</td><td>009700</td><td>474</td><td>3.1794</td></tr>
+<tr><td><span class="sw" style="background:#009800"></span></td><td>21845,100,152</td><td>0,152,0</td><td>009800</td><td>477</td><td>3.1966</td></tr>
+<tr><td><span class="sw" style="background:#009900"></span></td><td>21845,100,153</td><td>0,153,0</td><td>009900</td><td>480</td><td>3.2138</td></tr>
+<tr><td><span class="sw" style="background:#009A00"></span></td><td>21845,100,154</td><td>0,154,0</td><td>009A00</td><td>482</td><td>3.2310</td></tr>
+<tr><td><span class="sw" style="background:#009B00"></span></td><td>21845,100,155</td><td>0,155,0</td><td>009B00</td><td>485</td><td>3.2482</td></tr>
+<tr><td><span class="sw" style="background:#009C00"></span></td><td>21845,100,156</td><td>0,156,0</td><td>009C00</td><td>487</td><td>3.2654</td></tr>
+<tr><td><span class="sw" style="background:#009D00"></span></td><td>21845,100,157</td><td>0,157,0</td><td>009D00</td><td>490</td><td>3.2827</td></tr>
+<tr><td><span class="sw" style="background:#009E00"></span></td><td>21845,100,158</td><td>0,158,0</td><td>009E00</td><td>492</td><td>3.2999</td></tr>
+<tr><td><span class="sw" style="background:#009F00"></span></td><td>21845,100,159</td><td>0,159,0</td><td>009F00</td><td>495</td><td>3.3171</td></tr>
+<tr><td><span class="sw" style="background:#00A000"></span></td><td>21845,100,160</td><td>0,160,0</td><td>00A000</td><td>498</td><td>3.3343</td></tr>
+<tr><td><span class="sw" style="background:#00A100"></span></td><td>21845,100,161</td><td>0,161,0</td><td>00A100</td><td>500</td><td>3.3515</td></tr>
+<tr><td><span class="sw" style="background:#00A200"></span></td><td>21845,100,162</td><td>0,162,0</td><td>00A200</td><td>503</td><td>3.3687</td></tr>
+<tr><td><span class="sw" style="background:#00A300"></span></td><td>21845,100,163</td><td>0,163,0</td><td>00A300</td><td>505</td><td>3.3859</td></tr>
+<tr><td><span class="sw" style="background:#00A400"></span></td><td>21845,100,164</td><td>0,164,0</td><td>00A400</td><td>508</td><td>3.4031</td></tr>
+<tr><td><span class="sw" style="background:#00A500"></span></td><td>21845,100,165</td><td>0,165,0</td><td>00A500</td><td>510</td><td>3.4203</td></tr>
+<tr><td><span class="sw" style="background:#00A600"></span></td><td>21845,100,166</td><td>0,166,0</td><td>00A600</td><td>513</td><td>3.4375</td></tr>
+<tr><td><span class="sw" style="background:#00A700"></span></td><td>21845,100,167</td><td>0,167,0</td><td>00A700</td><td>516</td><td>3.4547</td></tr>
+<tr><td><span class="sw" style="background:#00A800"></span></td><td>21845,100,168</td><td>0,168,0</td><td>00A800</td><td>518</td><td>3.4719</td></tr>
+<tr><td><span class="sw" style="background:#00A900"></span></td><td>21845,100,169</td><td>0,169,0</td><td>00A900</td><td>521</td><td>3.4891</td></tr>
+<tr><td><span class="sw" style="background:#00AA00"></span></td><td>21845,100,170</td><td>0,170,0</td><td>00AA00</td><td>523</td><td>3.5063</td></tr>
+<tr><td><span class="sw" style="background:#00AB00"></span></td><td>21845,100,171</td><td>0,171,0</td><td>00AB00</td><td>526</td><td>3.5236</td></tr>
+<tr><td><span class="sw" style="background:#00AC00"></span></td><td>21845,100,172</td><td>0,172,0</td><td>00AC00</td><td>528</td><td>3.5408</td></tr>
+<tr><td><span class="sw" style="background:#00AD00"></span></td><td>21845,100,173</td><td>0,173,0</td><td>00AD00</td><td>531</td><td>3.5580</td></tr>
+<tr><td><span class="sw" style="background:#00AE00"></span></td><td>21845,100,174</td><td>0,174,0</td><td>00AE00</td><td>534</td><td>3.5752</td></tr>
+<tr><td><span class="sw" style="background:#00AF00"></span></td><td>21845,100,175</td><td>0,175,0</td><td>00AF00</td><td>536</td><td>3.5924</td></tr>
+<tr><td><span class="sw" style="background:#00B000"></span></td><td>21845,100,176</td><td>0,176,0</td><td>00B000</td><td>539</td><td>3.6096</td></tr>
+<tr><td><span class="sw" style="background:#00B100"></span></td><td>21845,100,177</td><td>0,177,0</td><td>00B100</td><td>542</td><td>3.6268</td></tr>
+<tr><td><span class="sw" style="background:#00B200"></span></td><td>21845,100,178</td><td>0,178,0</td><td>00B200</td><td>544</td><td>3.6440</td></tr>
+<tr><td><span class="sw" style="background:#00B300"></span></td><td>21845,100,179</td><td>0,179,0</td><td>00B300</td><td>547</td><td>3.6612</td></tr>
+<tr><td><span class="sw" style="background:#00B400"></span></td><td>21845,100,180</td><td>0,180,0</td><td>00B400</td><td>549</td><td>3.6784</td></tr>
+<tr><td><span class="sw" style="background:#00B500"></span></td><td>21845,100,181</td><td>0,181,0</td><td>00B500</td><td>552</td><td>3.6956</td></tr>
+<tr><td><span class="sw" style="background:#00B600"></span></td><td>21845,100,182</td><td>0,182,0</td><td>00B600</td><td>555</td><td>3.7128</td></tr>
+<tr><td><span class="sw" style="background:#00B700"></span></td><td>21845,100,183</td><td>0,183,0</td><td>00B700</td><td>557</td><td>3.7300</td></tr>
+<tr><td><span class="sw" style="background:#00B800"></span></td><td>21845,100,184</td><td>0,184,0</td><td>00B800</td><td>560</td><td>3.7473</td></tr>
+<tr><td><span class="sw" style="background:#00B900"></span></td><td>21845,100,185</td><td>0,185,0</td><td>00B900</td><td>563</td><td>3.7645</td></tr>
+<tr><td><span class="sw" style="background:#00BA00"></span></td><td>21845,100,186</td><td>0,186,0</td><td>00BA00</td><td>565</td><td>3.7817</td></tr>
+<tr><td><span class="sw" style="background:#00BB00"></span></td><td>21845,100,187</td><td>0,187,0</td><td>00BB00</td><td>568</td><td>3.7989</td></tr>
+<tr><td><span class="sw" style="background:#00BC00"></span></td><td>21845,100,188</td><td>0,188,0</td><td>00BC00</td><td>570</td><td>3.8161</td></tr>
+<tr><td><span class="sw" style="background:#00BD00"></span></td><td>21845,100,189</td><td>0,189,0</td><td>00BD00</td><td>573</td><td>3.8333</td></tr>
+<tr><td><span class="sw" style="background:#00BE00"></span></td><td>21845,100,190</td><td>0,190,0</td><td>00BE00</td><td>576</td><td>3.8505</td></tr>
+<tr><td><span class="sw" style="background:#00BF00"></span></td><td>21845,100,191</td><td>0,191,0</td><td>00BF00</td><td>578</td><td>3.8677</td></tr>
+<tr><td><span class="sw" style="background:#00C000"></span></td><td>21845,100,192</td><td>0,192,0</td><td>00C000</td><td>581</td><td>3.8849</td></tr>
+<tr><td><span class="sw" style="background:#00C100"></span></td><td>21845,100,193</td><td>0,193,0</td><td>00C100</td><td>584</td><td>3.9021</td></tr>
+<tr><td><span class="sw" style="background:#00C200"></span></td><td>21845,100,194</td><td>0,194,0</td><td>00C200</td><td>586</td><td>3.9193</td></tr>
+<tr><td><span class="sw" style="background:#00C300"></span></td><td>21845,100,195</td><td>0,195,0</td><td>00C300</td><td>589</td><td>3.9365</td></tr>
+<tr><td><span class="sw" style="background:#00C400"></span></td><td>21845,100,196</td><td>0,196,0</td><td>00C400</td><td>591</td><td>3.9537</td></tr>
+<tr><td><span class="sw" style="background:#00C500"></span></td><td>21845,100,197</td><td>0,197,0</td><td>00C500</td><td>594</td><td>3.9710</td></tr>
+<tr><td><span class="sw" style="background:#00C600"></span></td><td>21845,100,198</td><td>0,198,0</td><td>00C600</td><td>597</td><td>3.9882</td></tr>
+<tr><td><span class="sw" style="background:#00C700"></span></td><td>21845,100,199</td><td>0,199,0</td><td>00C700</td><td>600</td><td>4.0054</td></tr>
+<tr><td><span class="sw" style="background:#00C800"></span></td><td>21845,100,200</td><td>0,200,0</td><td>00C800</td><td>602</td><td>4.0226</td></tr>
+<tr><td><span class="sw" style="background:#00C900"></span></td><td>21845,100,201</td><td>0,201,0</td><td>00C900</td><td>605</td><td>4.0398</td></tr>
+<tr><td><span class="sw" style="background:#00CA00"></span></td><td>21845,100,202</td><td>0,202,0</td><td>00CA00</td><td>607</td><td>4.0570</td></tr>
+<tr><td><span class="sw" style="background:#00CB00"></span></td><td>21845,100,203</td><td>0,203,0</td><td>00CB00</td><td>610</td><td>4.0742</td></tr>
+<tr><td><span class="sw" style="background:#00CC00"></span></td><td>21845,100,204</td><td>0,204,0</td><td>00CC00</td><td>613</td><td>4.0914</td></tr>
+<tr><td><span class="sw" style="background:#00CD00"></span></td><td>21845,100,205</td><td>0,205,0</td><td>00CD00</td><td>615</td><td>4.1086</td></tr>
+<tr><td><span class="sw" style="background:#00CE00"></span></td><td>21845,100,206</td><td>0,206,0</td><td>00CE00</td><td>618</td><td>4.1258</td></tr>
+<tr><td><span class="sw" style="background:#00CF00"></span></td><td>21845,100,207</td><td>0,207,0</td><td>00CF00</td><td>621</td><td>4.1430</td></tr>
+<tr><td><span class="sw" style="background:#00D000"></span></td><td>21845,100,208</td><td>0,208,0</td><td>00D000</td><td>623</td><td>4.1602</td></tr>
+<tr><td><span class="sw" style="background:#00D100"></span></td><td>21845,100,209</td><td>0,209,0</td><td>00D100</td><td>626</td><td>4.1774</td></tr>
+<tr><td><span class="sw" style="background:#00D200"></span></td><td>21845,100,210</td><td>0,210,0</td><td>00D200</td><td>629</td><td>4.1946</td></tr>
+<tr><td><span class="sw" style="background:#00D300"></span></td><td>21845,100,211</td><td>0,211,0</td><td>00D300</td><td>631</td><td>4.2119</td></tr>
+<tr><td><span class="sw" style="background:#00D400"></span></td><td>21845,100,212</td><td>0,212,0</td><td>00D400</td><td>634</td><td>4.2291</td></tr>
+<tr><td><span class="sw" style="background:#00D500"></span></td><td>21845,100,213</td><td>0,213,0</td><td>00D500</td><td>637</td><td>4.2463</td></tr>
+<tr><td><span class="sw" style="background:#00D600"></span></td><td>21845,100,214</td><td>0,214,0</td><td>00D600</td><td>639</td><td>4.2635</td></tr>
+<tr><td><span class="sw" style="background:#00D700"></span></td><td>21845,100,215</td><td>0,215,0</td><td>00D700</td><td>642</td><td>4.2807</td></tr>
+<tr><td><span class="sw" style="background:#00D800"></span></td><td>21845,100,216</td><td>0,216,0</td><td>00D800</td><td>645</td><td>4.2979</td></tr>
+<tr><td><span class="sw" style="background:#00D900"></span></td><td>21845,100,217</td><td>0,217,0</td><td>00D900</td><td>647</td><td>4.3151</td></tr>
+<tr><td><span class="sw" style="background:#00DA00"></span></td><td>21845,100,218</td><td>0,218,0</td><td>00DA00</td><td>650</td><td>4.3323</td></tr>
+<tr><td><span class="sw" style="background:#00DB00"></span></td><td>21845,100,219</td><td>0,219,0</td><td>00DB00</td><td>653</td><td>4.3495</td></tr>
+<tr><td><span class="sw" style="background:#00DC00"></span></td><td>21845,100,220</td><td>0,220,0</td><td>00DC00</td><td>655</td><td>4.3667</td></tr>
+<tr><td><span class="sw" style="background:#00DD00"></span></td><td>21845,100,221</td><td>0,221,0</td><td>00DD00</td><td>658</td><td>4.3839</td></tr>
+<tr><td><span class="sw" style="background:#00DE00"></span></td><td>21845,100,222</td><td>0,222,0</td><td>00DE00</td><td>661</td><td>4.4011</td></tr>
+<tr><td><span class="sw" style="background:#00DF00"></span></td><td>21845,100,223</td><td>0,223,0</td><td>00DF00</td><td>663</td><td>4.4183</td></tr>
+<tr><td><span class="sw" style="background:#00E000"></span></td><td>21845,100,224</td><td>0,224,0</td><td>00E000</td><td>666</td><td>4.4356</td></tr>
+<tr><td><span class="sw" style="background:#00E100"></span></td><td>21845,100,225</td><td>0,225,0</td><td>00E100</td><td>669</td><td>4.4528</td></tr>
+<tr><td><span class="sw" style="background:#00E200"></span></td><td>21845,100,226</td><td>0,226,0</td><td>00E200</td><td>671</td><td>4.4700</td></tr>
+<tr><td><span class="sw" style="background:#00E300"></span></td><td>21845,100,227</td><td>0,227,0</td><td>00E300</td><td>674</td><td>4.4872</td></tr>
+<tr><td><span class="sw" style="background:#00E400"></span></td><td>21845,100,228</td><td>0,228,0</td><td>00E400</td><td>677</td><td>4.5044</td></tr>
+<tr><td><span class="sw" style="background:#00E500"></span></td><td>21845,100,229</td><td>0,229,0</td><td>00E500</td><td>679</td><td>4.5216</td></tr>
+<tr><td><span class="sw" style="background:#00E600"></span></td><td>21845,100,230</td><td>0,230,0</td><td>00E600</td><td>682</td><td>4.5388</td></tr>
+<tr><td><span class="sw" style="background:#00E700"></span></td><td>21845,100,231</td><td>0,231,0</td><td>00E700</td><td>685</td><td>4.5560</td></tr>
+<tr><td><span class="sw" style="background:#00E800"></span></td><td>21845,100,232</td><td>0,232,0</td><td>00E800</td><td>687</td><td>4.5732</td></tr>
+<tr><td><span class="sw" style="background:#00E900"></span></td><td>21845,100,233</td><td>0,233,0</td><td>00E900</td><td>690</td><td>4.5904</td></tr>
+<tr><td><span class="sw" style="background:#00EA00"></span></td><td>21845,100,234</td><td>0,234,0</td><td>00EA00</td><td>693</td><td>4.6076</td></tr>
+<tr><td><span class="sw" style="background:#00EB00"></span></td><td>21845,100,235</td><td>0,235,0</td><td>00EB00</td><td>695</td><td>4.6248</td></tr>
+<tr><td><span class="sw" style="background:#00EC00"></span></td><td>21845,100,236</td><td>0,236,0</td><td>00EC00</td><td>698</td><td>4.6420</td></tr>
+<tr><td><span class="sw" style="background:#00ED00"></span></td><td>21845,100,237</td><td>0,237,0</td><td>00ED00</td><td>700</td><td>4.6592</td></tr>
+<tr><td><span class="sw" style="background:#00EE00"></span></td><td>21845,100,238</td><td>0,238,0</td><td>00EE00</td><td>703</td><td>4.6765</td></tr>
+<tr><td><span class="sw" style="background:#00EF00"></span></td><td>21845,100,239</td><td>0,239,0</td><td>00EF00</td><td>706</td><td>4.6937</td></tr>
+<tr><td><span class="sw" style="background:#00F000"></span></td><td>21845,100,240</td><td>0,240,0</td><td>00F000</td><td>708</td><td>4.7109</td></tr>
+<tr><td><span class="sw" style="background:#00F100"></span></td><td>21845,100,241</td><td>0,241,0</td><td>00F100</td><td>711</td><td>4.7281</td></tr>
+<tr><td><span class="sw" style="background:#00F200"></span></td><td>21845,100,242</td><td>0,242,0</td><td>00F200</td><td>714</td><td>4.7453</td></tr>
+<tr><td><span class="sw" style="background:#00F300"></span></td><td>21845,100,243</td><td>0,243,0</td><td>00F300</td><td>716</td><td>4.7625</td></tr>
+<tr><td><span class="sw" style="background:#00F400"></span></td><td>21845,100,244</td><td>0,244,0</td><td>00F400</td><td>719</td><td>4.7797</td></tr>
+<tr><td><span class="sw" style="background:#00F500"></span></td><td>21845,100,245</td><td>0,245,0</td><td>00F500</td><td>722</td><td>4.7969</td></tr>
+<tr><td><span class="sw" style="background:#00F600"></span></td><td>21845,100,246</td><td>0,246,0</td><td>00F600</td><td>724</td><td>4.8141</td></tr>
+<tr><td><span class="sw" style="background:#00F700"></span></td><td>21845,100,247</td><td>0,247,0</td><td>00F700</td><td>727</td><td>4.8313</td></tr>
+<tr><td><span class="sw" style="background:#00F800"></span></td><td>21845,100,248</td><td>0,248,0</td><td>00F800</td><td>729</td><td>4.8485</td></tr>
+<tr><td><span class="sw" style="background:#00F900"></span></td><td>21845,100,249</td><td>0,249,0</td><td>00F900</td><td>732</td><td>4.8657</td></tr>
+<tr><td><span class="sw" style="background:#00FA00"></span></td><td>21845,100,250</td><td>0,250,0</td><td>00FA00</td><td>735</td><td>4.8829</td></tr>
+<tr><td><span class="sw" style="background:#00FB00"></span></td><td>21845,100,251</td><td>0,251,0</td><td>00FB00</td><td>737</td><td>4.9002</td></tr>
+<tr><td><span class="sw" style="background:#00FC00"></span></td><td>21845,100,252</td><td>0,252,0</td><td>00FC00</td><td>740</td><td>4.9174</td></tr>
+<tr><td><span class="sw" style="background:#00FD00"></span></td><td>21845,100,253</td><td>0,253,0</td><td>00FD00</td><td>743</td><td>4.9346</td></tr>
+<tr><td><span class="sw" style="background:#00FE00"></span></td><td>21845,100,254</td><td>0,254,0</td><td>00FE00</td><td>745</td><td>4.9518</td></tr>
+<tr><td><span class="sw" style="background:#00FF00"></span></td><td>21845,100,255</td><td>0,255,0</td><td>00FF00</td><td>751</td><td>4.9690</td></tr>
+</tbody></table></div>
+</details>
+<details class="data">
+<summary><span class="ramp" style="background:linear-gradient(to right,#000000,#0000FF)"></span>Pure blue <span class="count">256 steps, 256 measured</span></summary>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Swatch</th><th>HSV</th><th>RGB</th><th>Hex</th><th>Measured, strip (mA)</th><th>Per LED (mA)</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><td>21845,100,0</td><td>0,0,0</td><td>000000</td><td>86</td><td>0.5811</td></tr>
+<tr><td><span class="sw" style="background:#000001"></span></td><td>21845,100,1</td><td>0,0,1</td><td>000001</td><td>88</td><td>0.5983</td></tr>
+<tr><td><span class="sw" style="background:#000002"></span></td><td>21845,100,2</td><td>0,0,2</td><td>000002</td><td>91</td><td>0.6155</td></tr>
+<tr><td><span class="sw" style="background:#000003"></span></td><td>21845,100,3</td><td>0,0,3</td><td>000003</td><td>93</td><td>0.6327</td></tr>
+<tr><td><span class="sw" style="background:#000004"></span></td><td>21845,100,4</td><td>0,0,4</td><td>000004</td><td>96</td><td>0.6499</td></tr>
+<tr><td><span class="sw" style="background:#000005"></span></td><td>21845,100,5</td><td>0,0,5</td><td>000005</td><td>98</td><td>0.6671</td></tr>
+<tr><td><span class="sw" style="background:#000006"></span></td><td>21845,100,6</td><td>0,0,6</td><td>000006</td><td>101</td><td>0.6843</td></tr>
+<tr><td><span class="sw" style="background:#000007"></span></td><td>21845,100,7</td><td>0,0,7</td><td>000007</td><td>103</td><td>0.7015</td></tr>
+<tr><td><span class="sw" style="background:#000008"></span></td><td>21845,100,8</td><td>0,0,8</td><td>000008</td><td>106</td><td>0.7187</td></tr>
+<tr><td><span class="sw" style="background:#000009"></span></td><td>21845,100,9</td><td>0,0,9</td><td>000009</td><td>109</td><td>0.7359</td></tr>
+<tr><td><span class="sw" style="background:#00000A"></span></td><td>21845,100,10</td><td>0,0,10</td><td>00000A</td><td>111</td><td>0.7532</td></tr>
+<tr><td><span class="sw" style="background:#00000B"></span></td><td>21845,100,11</td><td>0,0,11</td><td>00000B</td><td>114</td><td>0.7704</td></tr>
+<tr><td><span class="sw" style="background:#00000C"></span></td><td>21845,100,12</td><td>0,0,12</td><td>00000C</td><td>116</td><td>0.7876</td></tr>
+<tr><td><span class="sw" style="background:#00000D"></span></td><td>21845,100,13</td><td>0,0,13</td><td>00000D</td><td>119</td><td>0.8048</td></tr>
+<tr><td><span class="sw" style="background:#00000E"></span></td><td>21845,100,14</td><td>0,0,14</td><td>00000E</td><td>122</td><td>0.8220</td></tr>
+<tr><td><span class="sw" style="background:#00000F"></span></td><td>21845,100,15</td><td>0,0,15</td><td>00000F</td><td>124</td><td>0.8392</td></tr>
+<tr><td><span class="sw" style="background:#000010"></span></td><td>21845,100,16</td><td>0,0,16</td><td>000010</td><td>127</td><td>0.8564</td></tr>
+<tr><td><span class="sw" style="background:#000011"></span></td><td>21845,100,17</td><td>0,0,17</td><td>000011</td><td>129</td><td>0.8736</td></tr>
+<tr><td><span class="sw" style="background:#000012"></span></td><td>21845,100,18</td><td>0,0,18</td><td>000012</td><td>132</td><td>0.8908</td></tr>
+<tr><td><span class="sw" style="background:#000013"></span></td><td>21845,100,19</td><td>0,0,19</td><td>000013</td><td>134</td><td>0.9080</td></tr>
+<tr><td><span class="sw" style="background:#000014"></span></td><td>21845,100,20</td><td>0,0,20</td><td>000014</td><td>137</td><td>0.9252</td></tr>
+<tr><td><span class="sw" style="background:#000015"></span></td><td>21845,100,21</td><td>0,0,21</td><td>000015</td><td>139</td><td>0.9424</td></tr>
+<tr><td><span class="sw" style="background:#000016"></span></td><td>21845,100,22</td><td>0,0,22</td><td>000016</td><td>142</td><td>0.9596</td></tr>
+<tr><td><span class="sw" style="background:#000017"></span></td><td>21845,100,23</td><td>0,0,23</td><td>000017</td><td>145</td><td>0.9769</td></tr>
+<tr><td><span class="sw" style="background:#000018"></span></td><td>21845,100,24</td><td>0,0,24</td><td>000018</td><td>147</td><td>0.9941</td></tr>
+<tr><td><span class="sw" style="background:#000019"></span></td><td>21845,100,25</td><td>0,0,25</td><td>000019</td><td>150</td><td>1.0113</td></tr>
+<tr><td><span class="sw" style="background:#00001A"></span></td><td>21845,100,26</td><td>0,0,26</td><td>00001A</td><td>152</td><td>1.0285</td></tr>
+<tr><td><span class="sw" style="background:#00001B"></span></td><td>21845,100,27</td><td>0,0,27</td><td>00001B</td><td>155</td><td>1.0457</td></tr>
+<tr><td><span class="sw" style="background:#00001C"></span></td><td>21845,100,28</td><td>0,0,28</td><td>00001C</td><td>157</td><td>1.0629</td></tr>
+<tr><td><span class="sw" style="background:#00001D"></span></td><td>21845,100,29</td><td>0,0,29</td><td>00001D</td><td>160</td><td>1.0801</td></tr>
+<tr><td><span class="sw" style="background:#00001E"></span></td><td>21845,100,30</td><td>0,0,30</td><td>00001E</td><td>163</td><td>1.0973</td></tr>
+<tr><td><span class="sw" style="background:#00001F"></span></td><td>21845,100,31</td><td>0,0,31</td><td>00001F</td><td>165</td><td>1.1145</td></tr>
+<tr><td><span class="sw" style="background:#000020"></span></td><td>21845,100,32</td><td>0,0,32</td><td>000020</td><td>168</td><td>1.1317</td></tr>
+<tr><td><span class="sw" style="background:#000021"></span></td><td>21845,100,33</td><td>0,0,33</td><td>000021</td><td>170</td><td>1.1489</td></tr>
+<tr><td><span class="sw" style="background:#000022"></span></td><td>21845,100,34</td><td>0,0,34</td><td>000022</td><td>173</td><td>1.1661</td></tr>
+<tr><td><span class="sw" style="background:#000023"></span></td><td>21845,100,35</td><td>0,0,35</td><td>000023</td><td>175</td><td>1.1833</td></tr>
+<tr><td><span class="sw" style="background:#000024"></span></td><td>21845,100,36</td><td>0,0,36</td><td>000024</td><td>178</td><td>1.2005</td></tr>
+<tr><td><span class="sw" style="background:#000025"></span></td><td>21845,100,37</td><td>0,0,37</td><td>000025</td><td>180</td><td>1.2178</td></tr>
+<tr><td><span class="sw" style="background:#000026"></span></td><td>21845,100,38</td><td>0,0,38</td><td>000026</td><td>183</td><td>1.2350</td></tr>
+<tr><td><span class="sw" style="background:#000027"></span></td><td>21845,100,39</td><td>0,0,39</td><td>000027</td><td>186</td><td>1.2522</td></tr>
+<tr><td><span class="sw" style="background:#000028"></span></td><td>21845,100,40</td><td>0,0,40</td><td>000028</td><td>188</td><td>1.2694</td></tr>
+<tr><td><span class="sw" style="background:#000029"></span></td><td>21845,100,41</td><td>0,0,41</td><td>000029</td><td>191</td><td>1.2866</td></tr>
+<tr><td><span class="sw" style="background:#00002A"></span></td><td>21845,100,42</td><td>0,0,42</td><td>00002A</td><td>193</td><td>1.3038</td></tr>
+<tr><td><span class="sw" style="background:#00002B"></span></td><td>21845,100,43</td><td>0,0,43</td><td>00002B</td><td>196</td><td>1.3210</td></tr>
+<tr><td><span class="sw" style="background:#00002C"></span></td><td>21845,100,44</td><td>0,0,44</td><td>00002C</td><td>198</td><td>1.3382</td></tr>
+<tr><td><span class="sw" style="background:#00002D"></span></td><td>21845,100,45</td><td>0,0,45</td><td>00002D</td><td>201</td><td>1.3554</td></tr>
+<tr><td><span class="sw" style="background:#00002E"></span></td><td>21845,100,46</td><td>0,0,46</td><td>00002E</td><td>204</td><td>1.3726</td></tr>
+<tr><td><span class="sw" style="background:#00002F"></span></td><td>21845,100,47</td><td>0,0,47</td><td>00002F</td><td>206</td><td>1.3898</td></tr>
+<tr><td><span class="sw" style="background:#000030"></span></td><td>21845,100,48</td><td>0,0,48</td><td>000030</td><td>209</td><td>1.4070</td></tr>
+<tr><td><span class="sw" style="background:#000031"></span></td><td>21845,100,49</td><td>0,0,49</td><td>000031</td><td>211</td><td>1.4242</td></tr>
+<tr><td><span class="sw" style="background:#000032"></span></td><td>21845,100,50</td><td>0,0,50</td><td>000032</td><td>214</td><td>1.4415</td></tr>
+<tr><td><span class="sw" style="background:#000033"></span></td><td>21845,100,51</td><td>0,0,51</td><td>000033</td><td>216</td><td>1.4587</td></tr>
+<tr><td><span class="sw" style="background:#000034"></span></td><td>21845,100,52</td><td>0,0,52</td><td>000034</td><td>219</td><td>1.4759</td></tr>
+<tr><td><span class="sw" style="background:#000035"></span></td><td>21845,100,53</td><td>0,0,53</td><td>000035</td><td>222</td><td>1.4931</td></tr>
+<tr><td><span class="sw" style="background:#000036"></span></td><td>21845,100,54</td><td>0,0,54</td><td>000036</td><td>224</td><td>1.5103</td></tr>
+<tr><td><span class="sw" style="background:#000037"></span></td><td>21845,100,55</td><td>0,0,55</td><td>000037</td><td>227</td><td>1.5275</td></tr>
+<tr><td><span class="sw" style="background:#000038"></span></td><td>21845,100,56</td><td>0,0,56</td><td>000038</td><td>229</td><td>1.5447</td></tr>
+<tr><td><span class="sw" style="background:#000039"></span></td><td>21845,100,57</td><td>0,0,57</td><td>000039</td><td>232</td><td>1.5619</td></tr>
+<tr><td><span class="sw" style="background:#00003A"></span></td><td>21845,100,58</td><td>0,0,58</td><td>00003A</td><td>234</td><td>1.5791</td></tr>
+<tr><td><span class="sw" style="background:#00003B"></span></td><td>21845,100,59</td><td>0,0,59</td><td>00003B</td><td>237</td><td>1.5963</td></tr>
+<tr><td><span class="sw" style="background:#00003C"></span></td><td>21845,100,60</td><td>0,0,60</td><td>00003C</td><td>239</td><td>1.6135</td></tr>
+<tr><td><span class="sw" style="background:#00003D"></span></td><td>21845,100,61</td><td>0,0,61</td><td>00003D</td><td>242</td><td>1.6307</td></tr>
+<tr><td><span class="sw" style="background:#00003E"></span></td><td>21845,100,62</td><td>0,0,62</td><td>00003E</td><td>245</td><td>1.6479</td></tr>
+<tr><td><span class="sw" style="background:#00003F"></span></td><td>21845,100,63</td><td>0,0,63</td><td>00003F</td><td>247</td><td>1.6652</td></tr>
+<tr><td><span class="sw" style="background:#000040"></span></td><td>21845,100,64</td><td>0,0,64</td><td>000040</td><td>250</td><td>1.6824</td></tr>
+<tr><td><span class="sw" style="background:#000041"></span></td><td>21845,100,65</td><td>0,0,65</td><td>000041</td><td>252</td><td>1.6996</td></tr>
+<tr><td><span class="sw" style="background:#000042"></span></td><td>21845,100,66</td><td>0,0,66</td><td>000042</td><td>255</td><td>1.7168</td></tr>
+<tr><td><span class="sw" style="background:#000043"></span></td><td>21845,100,67</td><td>0,0,67</td><td>000043</td><td>257</td><td>1.7340</td></tr>
+<tr><td><span class="sw" style="background:#000044"></span></td><td>21845,100,68</td><td>0,0,68</td><td>000044</td><td>260</td><td>1.7512</td></tr>
+<tr><td><span class="sw" style="background:#000045"></span></td><td>21845,100,69</td><td>0,0,69</td><td>000045</td><td>263</td><td>1.7684</td></tr>
+<tr><td><span class="sw" style="background:#000046"></span></td><td>21845,100,70</td><td>0,0,70</td><td>000046</td><td>265</td><td>1.7856</td></tr>
+<tr><td><span class="sw" style="background:#000047"></span></td><td>21845,100,71</td><td>0,0,71</td><td>000047</td><td>268</td><td>1.8028</td></tr>
+<tr><td><span class="sw" style="background:#000048"></span></td><td>21845,100,72</td><td>0,0,72</td><td>000048</td><td>270</td><td>1.8200</td></tr>
+<tr><td><span class="sw" style="background:#000049"></span></td><td>21845,100,73</td><td>0,0,73</td><td>000049</td><td>273</td><td>1.8372</td></tr>
+<tr><td><span class="sw" style="background:#00004A"></span></td><td>21845,100,74</td><td>0,0,74</td><td>00004A</td><td>275</td><td>1.8544</td></tr>
+<tr><td><span class="sw" style="background:#00004B"></span></td><td>21845,100,75</td><td>0,0,75</td><td>00004B</td><td>278</td><td>1.8716</td></tr>
+<tr><td><span class="sw" style="background:#00004C"></span></td><td>21845,100,76</td><td>0,0,76</td><td>00004C</td><td>280</td><td>1.8888</td></tr>
+<tr><td><span class="sw" style="background:#00004D"></span></td><td>21845,100,77</td><td>0,0,77</td><td>00004D</td><td>283</td><td>1.9061</td></tr>
+<tr><td><span class="sw" style="background:#00004E"></span></td><td>21845,100,78</td><td>0,0,78</td><td>00004E</td><td>286</td><td>1.9233</td></tr>
+<tr><td><span class="sw" style="background:#00004F"></span></td><td>21845,100,79</td><td>0,0,79</td><td>00004F</td><td>288</td><td>1.9405</td></tr>
+<tr><td><span class="sw" style="background:#000050"></span></td><td>21845,100,80</td><td>0,0,80</td><td>000050</td><td>291</td><td>1.9577</td></tr>
+<tr><td><span class="sw" style="background:#000051"></span></td><td>21845,100,81</td><td>0,0,81</td><td>000051</td><td>293</td><td>1.9749</td></tr>
+<tr><td><span class="sw" style="background:#000052"></span></td><td>21845,100,82</td><td>0,0,82</td><td>000052</td><td>296</td><td>1.9921</td></tr>
+<tr><td><span class="sw" style="background:#000053"></span></td><td>21845,100,83</td><td>0,0,83</td><td>000053</td><td>299</td><td>2.0093</td></tr>
+<tr><td><span class="sw" style="background:#000054"></span></td><td>21845,100,84</td><td>0,0,84</td><td>000054</td><td>301</td><td>2.0265</td></tr>
+<tr><td><span class="sw" style="background:#000055"></span></td><td>21845,100,85</td><td>0,0,85</td><td>000055</td><td>304</td><td>2.0437</td></tr>
+<tr><td><span class="sw" style="background:#000056"></span></td><td>21845,100,86</td><td>0,0,86</td><td>000056</td><td>306</td><td>2.0609</td></tr>
+<tr><td><span class="sw" style="background:#000057"></span></td><td>21845,100,87</td><td>0,0,87</td><td>000057</td><td>309</td><td>2.0781</td></tr>
+<tr><td><span class="sw" style="background:#000058"></span></td><td>21845,100,88</td><td>0,0,88</td><td>000058</td><td>311</td><td>2.0953</td></tr>
+<tr><td><span class="sw" style="background:#000059"></span></td><td>21845,100,89</td><td>0,0,89</td><td>000059</td><td>314</td><td>2.1125</td></tr>
+<tr><td><span class="sw" style="background:#00005A"></span></td><td>21845,100,90</td><td>0,0,90</td><td>00005A</td><td>316</td><td>2.1298</td></tr>
+<tr><td><span class="sw" style="background:#00005B"></span></td><td>21845,100,91</td><td>0,0,91</td><td>00005B</td><td>320</td><td>2.1470</td></tr>
+<tr><td><span class="sw" style="background:#00005C"></span></td><td>21845,100,92</td><td>0,0,92</td><td>00005C</td><td>321</td><td>2.1642</td></tr>
+<tr><td><span class="sw" style="background:#00005D"></span></td><td>21845,100,93</td><td>0,0,93</td><td>00005D</td><td>324</td><td>2.1814</td></tr>
+<tr><td><span class="sw" style="background:#00005E"></span></td><td>21845,100,94</td><td>0,0,94</td><td>00005E</td><td>326</td><td>2.1986</td></tr>
+<tr><td><span class="sw" style="background:#00005F"></span></td><td>21845,100,95</td><td>0,0,95</td><td>00005F</td><td>329</td><td>2.2158</td></tr>
+<tr><td><span class="sw" style="background:#000060"></span></td><td>21845,100,96</td><td>0,0,96</td><td>000060</td><td>332</td><td>2.2330</td></tr>
+<tr><td><span class="sw" style="background:#000061"></span></td><td>21845,100,97</td><td>0,0,97</td><td>000061</td><td>334</td><td>2.2502</td></tr>
+<tr><td><span class="sw" style="background:#000062"></span></td><td>21845,100,98</td><td>0,0,98</td><td>000062</td><td>337</td><td>2.2674</td></tr>
+<tr><td><span class="sw" style="background:#000063"></span></td><td>21845,100,99</td><td>0,0,99</td><td>000063</td><td>339</td><td>2.2846</td></tr>
+<tr><td><span class="sw" style="background:#000064"></span></td><td>21845,100,100</td><td>0,0,100</td><td>000064</td><td>342</td><td>2.3018</td></tr>
+<tr><td><span class="sw" style="background:#000065"></span></td><td>21845,100,101</td><td>0,0,101</td><td>000065</td><td>344</td><td>2.3190</td></tr>
+<tr><td><span class="sw" style="background:#000066"></span></td><td>21845,100,102</td><td>0,0,102</td><td>000066</td><td>347</td><td>2.3362</td></tr>
+<tr><td><span class="sw" style="background:#000067"></span></td><td>21845,100,103</td><td>0,0,103</td><td>000067</td><td>350</td><td>2.3534</td></tr>
+<tr><td><span class="sw" style="background:#000068"></span></td><td>21845,100,104</td><td>0,0,104</td><td>000068</td><td>352</td><td>2.3707</td></tr>
+<tr><td><span class="sw" style="background:#000069"></span></td><td>21845,100,105</td><td>0,0,105</td><td>000069</td><td>355</td><td>2.3879</td></tr>
+<tr><td><span class="sw" style="background:#00006A"></span></td><td>21845,100,106</td><td>0,0,106</td><td>00006A</td><td>357</td><td>2.4051</td></tr>
+<tr><td><span class="sw" style="background:#00006B"></span></td><td>21845,100,107</td><td>0,0,107</td><td>00006B</td><td>360</td><td>2.4223</td></tr>
+<tr><td><span class="sw" style="background:#00006C"></span></td><td>21845,100,108</td><td>0,0,108</td><td>00006C</td><td>362</td><td>2.4395</td></tr>
+<tr><td><span class="sw" style="background:#00006D"></span></td><td>21845,100,109</td><td>0,0,109</td><td>00006D</td><td>365</td><td>2.4567</td></tr>
+<tr><td><span class="sw" style="background:#00006E"></span></td><td>21845,100,110</td><td>0,0,110</td><td>00006E</td><td>368</td><td>2.4739</td></tr>
+<tr><td><span class="sw" style="background:#00006F"></span></td><td>21845,100,111</td><td>0,0,111</td><td>00006F</td><td>370</td><td>2.4911</td></tr>
+<tr><td><span class="sw" style="background:#000070"></span></td><td>21845,100,112</td><td>0,0,112</td><td>000070</td><td>372</td><td>2.5083</td></tr>
+<tr><td><span class="sw" style="background:#000071"></span></td><td>21845,100,113</td><td>0,0,113</td><td>000071</td><td>375</td><td>2.5255</td></tr>
+<tr><td><span class="sw" style="background:#000072"></span></td><td>21845,100,114</td><td>0,0,114</td><td>000072</td><td>378</td><td>2.5427</td></tr>
+<tr><td><span class="sw" style="background:#000073"></span></td><td>21845,100,115</td><td>0,0,115</td><td>000073</td><td>380</td><td>2.5599</td></tr>
+<tr><td><span class="sw" style="background:#000074"></span></td><td>21845,100,116</td><td>0,0,116</td><td>000074</td><td>383</td><td>2.5771</td></tr>
+<tr><td><span class="sw" style="background:#000075"></span></td><td>21845,100,117</td><td>0,0,117</td><td>000075</td><td>385</td><td>2.5944</td></tr>
+<tr><td><span class="sw" style="background:#000076"></span></td><td>21845,100,118</td><td>0,0,118</td><td>000076</td><td>388</td><td>2.6116</td></tr>
+<tr><td><span class="sw" style="background:#000077"></span></td><td>21845,100,119</td><td>0,0,119</td><td>000077</td><td>390</td><td>2.6288</td></tr>
+<tr><td><span class="sw" style="background:#000078"></span></td><td>21845,100,120</td><td>0,0,120</td><td>000078</td><td>393</td><td>2.6460</td></tr>
+<tr><td><span class="sw" style="background:#000079"></span></td><td>21845,100,121</td><td>0,0,121</td><td>000079</td><td>396</td><td>2.6632</td></tr>
+<tr><td><span class="sw" style="background:#00007A"></span></td><td>21845,100,122</td><td>0,0,122</td><td>00007A</td><td>398</td><td>2.6804</td></tr>
+<tr><td><span class="sw" style="background:#00007B"></span></td><td>21845,100,123</td><td>0,0,123</td><td>00007B</td><td>401</td><td>2.6976</td></tr>
+<tr><td><span class="sw" style="background:#00007C"></span></td><td>21845,100,124</td><td>0,0,124</td><td>00007C</td><td>403</td><td>2.7148</td></tr>
+<tr><td><span class="sw" style="background:#00007D"></span></td><td>21845,100,125</td><td>0,0,125</td><td>00007D</td><td>406</td><td>2.7320</td></tr>
+<tr><td><span class="sw" style="background:#00007E"></span></td><td>21845,100,126</td><td>0,0,126</td><td>00007E</td><td>409</td><td>2.7492</td></tr>
+<tr><td><span class="sw" style="background:#00007F"></span></td><td>21845,100,127</td><td>0,0,127</td><td>00007F</td><td>411</td><td>2.7664</td></tr>
+<tr><td><span class="sw" style="background:#000080"></span></td><td>21845,100,128</td><td>0,0,128</td><td>000080</td><td>414</td><td>2.7836</td></tr>
+<tr><td><span class="sw" style="background:#000081"></span></td><td>21845,100,129</td><td>0,0,129</td><td>000081</td><td>416</td><td>2.8008</td></tr>
+<tr><td><span class="sw" style="background:#000082"></span></td><td>21845,100,130</td><td>0,0,130</td><td>000082</td><td>419</td><td>2.8181</td></tr>
+<tr><td><span class="sw" style="background:#000083"></span></td><td>21845,100,131</td><td>0,0,131</td><td>000083</td><td>421</td><td>2.8353</td></tr>
+<tr><td><span class="sw" style="background:#000084"></span></td><td>21845,100,132</td><td>0,0,132</td><td>000084</td><td>424</td><td>2.8525</td></tr>
+<tr><td><span class="sw" style="background:#000085"></span></td><td>21845,100,133</td><td>0,0,133</td><td>000085</td><td>426</td><td>2.8697</td></tr>
+<tr><td><span class="sw" style="background:#000086"></span></td><td>21845,100,134</td><td>0,0,134</td><td>000086</td><td>429</td><td>2.8869</td></tr>
+<tr><td><span class="sw" style="background:#000087"></span></td><td>21845,100,135</td><td>0,0,135</td><td>000087</td><td>432</td><td>2.9041</td></tr>
+<tr><td><span class="sw" style="background:#000088"></span></td><td>21845,100,136</td><td>0,0,136</td><td>000088</td><td>434</td><td>2.9213</td></tr>
+<tr><td><span class="sw" style="background:#000089"></span></td><td>21845,100,137</td><td>0,0,137</td><td>000089</td><td>437</td><td>2.9385</td></tr>
+<tr><td><span class="sw" style="background:#00008A"></span></td><td>21845,100,138</td><td>0,0,138</td><td>00008A</td><td>439</td><td>2.9557</td></tr>
+<tr><td><span class="sw" style="background:#00008B"></span></td><td>21845,100,139</td><td>0,0,139</td><td>00008B</td><td>442</td><td>2.9729</td></tr>
+<tr><td><span class="sw" style="background:#00008C"></span></td><td>21845,100,140</td><td>0,0,140</td><td>00008C</td><td>444</td><td>2.9901</td></tr>
+<tr><td><span class="sw" style="background:#00008D"></span></td><td>21845,100,141</td><td>0,0,141</td><td>00008D</td><td>447</td><td>3.0073</td></tr>
+<tr><td><span class="sw" style="background:#00008E"></span></td><td>21845,100,142</td><td>0,0,142</td><td>00008E</td><td>449</td><td>3.0245</td></tr>
+<tr><td><span class="sw" style="background:#00008F"></span></td><td>21845,100,143</td><td>0,0,143</td><td>00008F</td><td>452</td><td>3.0417</td></tr>
+<tr><td><span class="sw" style="background:#000090"></span></td><td>21845,100,144</td><td>0,0,144</td><td>000090</td><td>454</td><td>3.0590</td></tr>
+<tr><td><span class="sw" style="background:#000091"></span></td><td>21845,100,145</td><td>0,0,145</td><td>000091</td><td>457</td><td>3.0762</td></tr>
+<tr><td><span class="sw" style="background:#000092"></span></td><td>21845,100,146</td><td>0,0,146</td><td>000092</td><td>460</td><td>3.0934</td></tr>
+<tr><td><span class="sw" style="background:#000093"></span></td><td>21845,100,147</td><td>0,0,147</td><td>000093</td><td>462</td><td>3.1106</td></tr>
+<tr><td><span class="sw" style="background:#000094"></span></td><td>21845,100,148</td><td>0,0,148</td><td>000094</td><td>465</td><td>3.1278</td></tr>
+<tr><td><span class="sw" style="background:#000095"></span></td><td>21845,100,149</td><td>0,0,149</td><td>000095</td><td>467</td><td>3.1450</td></tr>
+<tr><td><span class="sw" style="background:#000096"></span></td><td>21845,100,150</td><td>0,0,150</td><td>000096</td><td>470</td><td>3.1622</td></tr>
+<tr><td><span class="sw" style="background:#000097"></span></td><td>21845,100,151</td><td>0,0,151</td><td>000097</td><td>472</td><td>3.1794</td></tr>
+<tr><td><span class="sw" style="background:#000098"></span></td><td>21845,100,152</td><td>0,0,152</td><td>000098</td><td>475</td><td>3.1966</td></tr>
+<tr><td><span class="sw" style="background:#000099"></span></td><td>21845,100,153</td><td>0,0,153</td><td>000099</td><td>478</td><td>3.2138</td></tr>
+<tr><td><span class="sw" style="background:#00009A"></span></td><td>21845,100,154</td><td>0,0,154</td><td>00009A</td><td>480</td><td>3.2310</td></tr>
+<tr><td><span class="sw" style="background:#00009B"></span></td><td>21845,100,155</td><td>0,0,155</td><td>00009B</td><td>483</td><td>3.2482</td></tr>
+<tr><td><span class="sw" style="background:#00009C"></span></td><td>21845,100,156</td><td>0,0,156</td><td>00009C</td><td>485</td><td>3.2654</td></tr>
+<tr><td><span class="sw" style="background:#00009D"></span></td><td>21845,100,157</td><td>0,0,157</td><td>00009D</td><td>488</td><td>3.2827</td></tr>
+<tr><td><span class="sw" style="background:#00009E"></span></td><td>21845,100,158</td><td>0,0,158</td><td>00009E</td><td>490</td><td>3.2999</td></tr>
+<tr><td><span class="sw" style="background:#00009F"></span></td><td>21845,100,159</td><td>0,0,159</td><td>00009F</td><td>493</td><td>3.3171</td></tr>
+<tr><td><span class="sw" style="background:#0000A0"></span></td><td>21845,100,160</td><td>0,0,160</td><td>0000A0</td><td>496</td><td>3.3343</td></tr>
+<tr><td><span class="sw" style="background:#0000A1"></span></td><td>21845,100,161</td><td>0,0,161</td><td>0000A1</td><td>498</td><td>3.3515</td></tr>
+<tr><td><span class="sw" style="background:#0000A2"></span></td><td>21845,100,162</td><td>0,0,162</td><td>0000A2</td><td>501</td><td>3.3687</td></tr>
+<tr><td><span class="sw" style="background:#0000A3"></span></td><td>21845,100,163</td><td>0,0,163</td><td>0000A3</td><td>503</td><td>3.3859</td></tr>
+<tr><td><span class="sw" style="background:#0000A4"></span></td><td>21845,100,164</td><td>0,0,164</td><td>0000A4</td><td>506</td><td>3.4031</td></tr>
+<tr><td><span class="sw" style="background:#0000A5"></span></td><td>21845,100,165</td><td>0,0,165</td><td>0000A5</td><td>508</td><td>3.4203</td></tr>
+<tr><td><span class="sw" style="background:#0000A6"></span></td><td>21845,100,166</td><td>0,0,166</td><td>0000A6</td><td>511</td><td>3.4375</td></tr>
+<tr><td><span class="sw" style="background:#0000A7"></span></td><td>21845,100,167</td><td>0,0,167</td><td>0000A7</td><td>513</td><td>3.4547</td></tr>
+<tr><td><span class="sw" style="background:#0000A8"></span></td><td>21845,100,168</td><td>0,0,168</td><td>0000A8</td><td>516</td><td>3.4719</td></tr>
+<tr><td><span class="sw" style="background:#0000A9"></span></td><td>21845,100,169</td><td>0,0,169</td><td>0000A9</td><td>519</td><td>3.4891</td></tr>
+<tr><td><span class="sw" style="background:#0000AA"></span></td><td>21845,100,170</td><td>0,0,170</td><td>0000AA</td><td>521</td><td>3.5063</td></tr>
+<tr><td><span class="sw" style="background:#0000AB"></span></td><td>21845,100,171</td><td>0,0,171</td><td>0000AB</td><td>525</td><td>3.5236</td></tr>
+<tr><td><span class="sw" style="background:#0000AC"></span></td><td>21845,100,172</td><td>0,0,172</td><td>0000AC</td><td>526</td><td>3.5408</td></tr>
+<tr><td><span class="sw" style="background:#0000AD"></span></td><td>21845,100,173</td><td>0,0,173</td><td>0000AD</td><td>529</td><td>3.5580</td></tr>
+<tr><td><span class="sw" style="background:#0000AE"></span></td><td>21845,100,174</td><td>0,0,174</td><td>0000AE</td><td>532</td><td>3.5752</td></tr>
+<tr><td><span class="sw" style="background:#0000AF"></span></td><td>21845,100,175</td><td>0,0,175</td><td>0000AF</td><td>534</td><td>3.5924</td></tr>
+<tr><td><span class="sw" style="background:#0000B0"></span></td><td>21845,100,176</td><td>0,0,176</td><td>0000B0</td><td>537</td><td>3.6096</td></tr>
+<tr><td><span class="sw" style="background:#0000B1"></span></td><td>21845,100,177</td><td>0,0,177</td><td>0000B1</td><td>539</td><td>3.6268</td></tr>
+<tr><td><span class="sw" style="background:#0000B2"></span></td><td>21845,100,178</td><td>0,0,178</td><td>0000B2</td><td>542</td><td>3.6440</td></tr>
+<tr><td><span class="sw" style="background:#0000B3"></span></td><td>21845,100,179</td><td>0,0,179</td><td>0000B3</td><td>545</td><td>3.6612</td></tr>
+<tr><td><span class="sw" style="background:#0000B4"></span></td><td>21845,100,180</td><td>0,0,180</td><td>0000B4</td><td>547</td><td>3.6784</td></tr>
+<tr><td><span class="sw" style="background:#0000B5"></span></td><td>21845,100,181</td><td>0,0,181</td><td>0000B5</td><td>550</td><td>3.6956</td></tr>
+<tr><td><span class="sw" style="background:#0000B6"></span></td><td>21845,100,182</td><td>0,0,182</td><td>0000B6</td><td>552</td><td>3.7128</td></tr>
+<tr><td><span class="sw" style="background:#0000B7"></span></td><td>21845,100,183</td><td>0,0,183</td><td>0000B7</td><td>555</td><td>3.7300</td></tr>
+<tr><td><span class="sw" style="background:#0000B8"></span></td><td>21845,100,184</td><td>0,0,184</td><td>0000B8</td><td>558</td><td>3.7473</td></tr>
+<tr><td><span class="sw" style="background:#0000B9"></span></td><td>21845,100,185</td><td>0,0,185</td><td>0000B9</td><td>560</td><td>3.7645</td></tr>
+<tr><td><span class="sw" style="background:#0000BA"></span></td><td>21845,100,186</td><td>0,0,186</td><td>0000BA</td><td>563</td><td>3.7817</td></tr>
+<tr><td><span class="sw" style="background:#0000BB"></span></td><td>21845,100,187</td><td>0,0,187</td><td>0000BB</td><td>565</td><td>3.7989</td></tr>
+<tr><td><span class="sw" style="background:#0000BC"></span></td><td>21845,100,188</td><td>0,0,188</td><td>0000BC</td><td>568</td><td>3.8161</td></tr>
+<tr><td><span class="sw" style="background:#0000BD"></span></td><td>21845,100,189</td><td>0,0,189</td><td>0000BD</td><td>571</td><td>3.8333</td></tr>
+<tr><td><span class="sw" style="background:#0000BE"></span></td><td>21845,100,190</td><td>0,0,190</td><td>0000BE</td><td>573</td><td>3.8505</td></tr>
+<tr><td><span class="sw" style="background:#0000BF"></span></td><td>21845,100,191</td><td>0,0,191</td><td>0000BF</td><td>576</td><td>3.8677</td></tr>
+<tr><td><span class="sw" style="background:#0000C0"></span></td><td>21845,100,192</td><td>0,0,192</td><td>0000C0</td><td>579</td><td>3.8849</td></tr>
+<tr><td><span class="sw" style="background:#0000C1"></span></td><td>21845,100,193</td><td>0,0,193</td><td>0000C1</td><td>581</td><td>3.9021</td></tr>
+<tr><td><span class="sw" style="background:#0000C2"></span></td><td>21845,100,194</td><td>0,0,194</td><td>0000C2</td><td>584</td><td>3.9193</td></tr>
+<tr><td><span class="sw" style="background:#0000C3"></span></td><td>21845,100,195</td><td>0,0,195</td><td>0000C3</td><td>586</td><td>3.9365</td></tr>
+<tr><td><span class="sw" style="background:#0000C4"></span></td><td>21845,100,196</td><td>0,0,196</td><td>0000C4</td><td>589</td><td>3.9537</td></tr>
+<tr><td><span class="sw" style="background:#0000C5"></span></td><td>21845,100,197</td><td>0,0,197</td><td>0000C5</td><td>592</td><td>3.9710</td></tr>
+<tr><td><span class="sw" style="background:#0000C6"></span></td><td>21845,100,198</td><td>0,0,198</td><td>0000C6</td><td>594</td><td>3.9882</td></tr>
+<tr><td><span class="sw" style="background:#0000C7"></span></td><td>21845,100,199</td><td>0,0,199</td><td>0000C7</td><td>597</td><td>4.0054</td></tr>
+<tr><td><span class="sw" style="background:#0000C8"></span></td><td>21845,100,200</td><td>0,0,200</td><td>0000C8</td><td>600</td><td>4.0226</td></tr>
+<tr><td><span class="sw" style="background:#0000C9"></span></td><td>21845,100,201</td><td>0,0,201</td><td>0000C9</td><td>602</td><td>4.0398</td></tr>
+<tr><td><span class="sw" style="background:#0000CA"></span></td><td>21845,100,202</td><td>0,0,202</td><td>0000CA</td><td>605</td><td>4.0570</td></tr>
+<tr><td><span class="sw" style="background:#0000CB"></span></td><td>21845,100,203</td><td>0,0,203</td><td>0000CB</td><td>608</td><td>4.0742</td></tr>
+<tr><td><span class="sw" style="background:#0000CC"></span></td><td>21845,100,204</td><td>0,0,204</td><td>0000CC</td><td>610</td><td>4.0914</td></tr>
+<tr><td><span class="sw" style="background:#0000CD"></span></td><td>21845,100,205</td><td>0,0,205</td><td>0000CD</td><td>613</td><td>4.1086</td></tr>
+<tr><td><span class="sw" style="background:#0000CE"></span></td><td>21845,100,206</td><td>0,0,206</td><td>0000CE</td><td>616</td><td>4.1258</td></tr>
+<tr><td><span class="sw" style="background:#0000CF"></span></td><td>21845,100,207</td><td>0,0,207</td><td>0000CF</td><td>618</td><td>4.1430</td></tr>
+<tr><td><span class="sw" style="background:#0000D0"></span></td><td>21845,100,208</td><td>0,0,208</td><td>0000D0</td><td>621</td><td>4.1602</td></tr>
+<tr><td><span class="sw" style="background:#0000D1"></span></td><td>21845,100,209</td><td>0,0,209</td><td>0000D1</td><td>622</td><td>4.1774</td></tr>
+<tr><td><span class="sw" style="background:#0000D2"></span></td><td>21845,100,210</td><td>0,0,210</td><td>0000D2</td><td>626</td><td>4.1946</td></tr>
+<tr><td><span class="sw" style="background:#0000D3"></span></td><td>21845,100,211</td><td>0,0,211</td><td>0000D3</td><td>629</td><td>4.2119</td></tr>
+<tr><td><span class="sw" style="background:#0000D4"></span></td><td>21845,100,212</td><td>0,0,212</td><td>0000D4</td><td>632</td><td>4.2291</td></tr>
+<tr><td><span class="sw" style="background:#0000D5"></span></td><td>21845,100,213</td><td>0,0,213</td><td>0000D5</td><td>634</td><td>4.2463</td></tr>
+<tr><td><span class="sw" style="background:#0000D6"></span></td><td>21845,100,214</td><td>0,0,214</td><td>0000D6</td><td>637</td><td>4.2635</td></tr>
+<tr><td><span class="sw" style="background:#0000D7"></span></td><td>21845,100,215</td><td>0,0,215</td><td>0000D7</td><td>639</td><td>4.2807</td></tr>
+<tr><td><span class="sw" style="background:#0000D8"></span></td><td>21845,100,216</td><td>0,0,216</td><td>0000D8</td><td>642</td><td>4.2979</td></tr>
+<tr><td><span class="sw" style="background:#0000D9"></span></td><td>21845,100,217</td><td>0,0,217</td><td>0000D9</td><td>645</td><td>4.3151</td></tr>
+<tr><td><span class="sw" style="background:#0000DA"></span></td><td>21845,100,218</td><td>0,0,218</td><td>0000DA</td><td>647</td><td>4.3323</td></tr>
+<tr><td><span class="sw" style="background:#0000DB"></span></td><td>21845,100,219</td><td>0,0,219</td><td>0000DB</td><td>650</td><td>4.3495</td></tr>
+<tr><td><span class="sw" style="background:#0000DC"></span></td><td>21845,100,220</td><td>0,0,220</td><td>0000DC</td><td>653</td><td>4.3667</td></tr>
+<tr><td><span class="sw" style="background:#0000DD"></span></td><td>21845,100,221</td><td>0,0,221</td><td>0000DD</td><td>655</td><td>4.3839</td></tr>
+<tr><td><span class="sw" style="background:#0000DE"></span></td><td>21845,100,222</td><td>0,0,222</td><td>0000DE</td><td>658</td><td>4.4011</td></tr>
+<tr><td><span class="sw" style="background:#0000DF"></span></td><td>21845,100,223</td><td>0,0,223</td><td>0000DF</td><td>661</td><td>4.4183</td></tr>
+<tr><td><span class="sw" style="background:#0000E0"></span></td><td>21845,100,224</td><td>0,0,224</td><td>0000E0</td><td>663</td><td>4.4356</td></tr>
+<tr><td><span class="sw" style="background:#0000E1"></span></td><td>21845,100,225</td><td>0,0,225</td><td>0000E1</td><td>666</td><td>4.4528</td></tr>
+<tr><td><span class="sw" style="background:#0000E2"></span></td><td>21845,100,226</td><td>0,0,226</td><td>0000E2</td><td>669</td><td>4.4700</td></tr>
+<tr><td><span class="sw" style="background:#0000E3"></span></td><td>21845,100,227</td><td>0,0,227</td><td>0000E3</td><td>671</td><td>4.4872</td></tr>
+<tr><td><span class="sw" style="background:#0000E4"></span></td><td>21845,100,228</td><td>0,0,228</td><td>0000E4</td><td>674</td><td>4.5044</td></tr>
+<tr><td><span class="sw" style="background:#0000E5"></span></td><td>21845,100,229</td><td>0,0,229</td><td>0000E5</td><td>676</td><td>4.5216</td></tr>
+<tr><td><span class="sw" style="background:#0000E6"></span></td><td>21845,100,230</td><td>0,0,230</td><td>0000E6</td><td>679</td><td>4.5388</td></tr>
+<tr><td><span class="sw" style="background:#0000E7"></span></td><td>21845,100,231</td><td>0,0,231</td><td>0000E7</td><td>682</td><td>4.5560</td></tr>
+<tr><td><span class="sw" style="background:#0000E8"></span></td><td>21845,100,232</td><td>0,0,232</td><td>0000E8</td><td>684</td><td>4.5732</td></tr>
+<tr><td><span class="sw" style="background:#0000E9"></span></td><td>21845,100,233</td><td>0,0,233</td><td>0000E9</td><td>687</td><td>4.5904</td></tr>
+<tr><td><span class="sw" style="background:#0000EA"></span></td><td>21845,100,234</td><td>0,0,234</td><td>0000EA</td><td>690</td><td>4.6076</td></tr>
+<tr><td><span class="sw" style="background:#0000EB"></span></td><td>21845,100,235</td><td>0,0,235</td><td>0000EB</td><td>692</td><td>4.6248</td></tr>
+<tr><td><span class="sw" style="background:#0000EC"></span></td><td>21845,100,236</td><td>0,0,236</td><td>0000EC</td><td>695</td><td>4.6420</td></tr>
+<tr><td><span class="sw" style="background:#0000ED"></span></td><td>21845,100,237</td><td>0,0,237</td><td>0000ED</td><td>698</td><td>4.6592</td></tr>
+<tr><td><span class="sw" style="background:#0000EE"></span></td><td>21845,100,238</td><td>0,0,238</td><td>0000EE</td><td>700</td><td>4.6765</td></tr>
+<tr><td><span class="sw" style="background:#0000EF"></span></td><td>21845,100,239</td><td>0,0,239</td><td>0000EF</td><td>703</td><td>4.6937</td></tr>
+<tr><td><span class="sw" style="background:#0000F0"></span></td><td>21845,100,240</td><td>0,0,240</td><td>0000F0</td><td>705</td><td>4.7109</td></tr>
+<tr><td><span class="sw" style="background:#0000F1"></span></td><td>21845,100,241</td><td>0,0,241</td><td>0000F1</td><td>708</td><td>4.7281</td></tr>
+<tr><td><span class="sw" style="background:#0000F2"></span></td><td>21845,100,242</td><td>0,0,242</td><td>0000F2</td><td>711</td><td>4.7453</td></tr>
+<tr><td><span class="sw" style="background:#0000F3"></span></td><td>21845,100,243</td><td>0,0,243</td><td>0000F3</td><td>713</td><td>4.7625</td></tr>
+<tr><td><span class="sw" style="background:#0000F4"></span></td><td>21845,100,244</td><td>0,0,244</td><td>0000F4</td><td>716</td><td>4.7797</td></tr>
+<tr><td><span class="sw" style="background:#0000F5"></span></td><td>21845,100,245</td><td>0,0,245</td><td>0000F5</td><td>719</td><td>4.7969</td></tr>
+<tr><td><span class="sw" style="background:#0000F6"></span></td><td>21845,100,246</td><td>0,0,246</td><td>0000F6</td><td>721</td><td>4.8141</td></tr>
+<tr><td><span class="sw" style="background:#0000F7"></span></td><td>21845,100,247</td><td>0,0,247</td><td>0000F7</td><td>724</td><td>4.8313</td></tr>
+<tr><td><span class="sw" style="background:#0000F8"></span></td><td>21845,100,248</td><td>0,0,248</td><td>0000F8</td><td>727</td><td>4.8485</td></tr>
+<tr><td><span class="sw" style="background:#0000F9"></span></td><td>21845,100,249</td><td>0,0,249</td><td>0000F9</td><td>729</td><td>4.8657</td></tr>
+<tr><td><span class="sw" style="background:#0000FA"></span></td><td>21845,100,250</td><td>0,0,250</td><td>0000FA</td><td>732</td><td>4.8829</td></tr>
+<tr><td><span class="sw" style="background:#0000FB"></span></td><td>21845,100,251</td><td>0,0,251</td><td>0000FB</td><td>734</td><td>4.9002</td></tr>
+<tr><td><span class="sw" style="background:#0000FC"></span></td><td>21845,100,252</td><td>0,0,252</td><td>0000FC</td><td>737</td><td>4.9174</td></tr>
+<tr><td><span class="sw" style="background:#0000FD"></span></td><td>21845,100,253</td><td>0,0,253</td><td>0000FD</td><td>740</td><td>4.9346</td></tr>
+<tr><td><span class="sw" style="background:#0000FE"></span></td><td>21845,100,254</td><td>0,0,254</td><td>0000FE</td><td>742</td><td>4.9518</td></tr>
+<tr><td><span class="sw" style="background:#0000FF"></span></td><td>21845,100,255</td><td>0,0,255</td><td>0000FF</td><td>748</td><td>4.9690</td></tr>
+</tbody></table></div>
+</details>
+<details class="data">
+<summary><span class="ramp" style="background:linear-gradient(to right,#000000,#FFFFFF)"></span>White <span class="note">(cut short due to obvious current limitations)</span> <span class="count">256 steps, 137 measured</span></summary>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Swatch</th><th>HSV</th><th>RGB</th><th>Hex</th><th>Measured, strip (mA)</th><th>Per LED (mA)</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><td>21845,100,0</td><td>0,0,0</td><td>000000</td><td>86</td><td>0.5811</td></tr>
+<tr><td><span class="sw" style="background:#010101"></span></td><td>21845,100,1</td><td>1,1,1</td><td>010101</td><td>93</td><td>0.6327</td></tr>
+<tr><td><span class="sw" style="background:#020202"></span></td><td>21845,100,2</td><td>2,2,2</td><td>020202</td><td>101</td><td>0.6843</td></tr>
+<tr><td><span class="sw" style="background:#030303"></span></td><td>21845,100,3</td><td>3,3,3</td><td>030303</td><td>109</td><td>0.7359</td></tr>
+<tr><td><span class="sw" style="background:#040404"></span></td><td>21845,100,4</td><td>4,4,4</td><td>040404</td><td>116</td><td>0.7876</td></tr>
+<tr><td><span class="sw" style="background:#050505"></span></td><td>21845,100,5</td><td>5,5,5</td><td>050505</td><td>124</td><td>0.8392</td></tr>
+<tr><td><span class="sw" style="background:#060606"></span></td><td>21845,100,6</td><td>6,6,6</td><td>060606</td><td>132</td><td>0.8908</td></tr>
+<tr><td><span class="sw" style="background:#070707"></span></td><td>21845,100,7</td><td>7,7,7</td><td>070707</td><td>139</td><td>0.9424</td></tr>
+<tr><td><span class="sw" style="background:#080808"></span></td><td>21845,100,8</td><td>8,8,8</td><td>080808</td><td>147</td><td>0.9941</td></tr>
+<tr><td><span class="sw" style="background:#090909"></span></td><td>21845,100,9</td><td>9,9,9</td><td>090909</td><td>155</td><td>1.0457</td></tr>
+<tr><td><span class="sw" style="background:#0A0A0A"></span></td><td>21845,100,10</td><td>10,10,10</td><td>0A0A0A</td><td>162</td><td>1.0973</td></tr>
+<tr><td><span class="sw" style="background:#0B0B0B"></span></td><td>21845,100,11</td><td>11,11,11</td><td>0B0B0B</td><td>170</td><td>1.1489</td></tr>
+<tr><td><span class="sw" style="background:#0C0C0C"></span></td><td>21845,100,12</td><td>12,12,12</td><td>0C0C0C</td><td>177</td><td>1.2005</td></tr>
+<tr><td><span class="sw" style="background:#0D0D0D"></span></td><td>21845,100,13</td><td>13,13,13</td><td>0D0D0D</td><td>186</td><td>1.2522</td></tr>
+<tr><td><span class="sw" style="background:#0E0E0E"></span></td><td>21845,100,14</td><td>14,14,14</td><td>0E0E0E</td><td>193</td><td>1.3038</td></tr>
+<tr><td><span class="sw" style="background:#0F0F0F"></span></td><td>21845,100,15</td><td>15,15,15</td><td>0F0F0F</td><td>201</td><td>1.3554</td></tr>
+<tr><td><span class="sw" style="background:#101010"></span></td><td>21845,100,16</td><td>16,16,16</td><td>101010</td><td>209</td><td>1.4070</td></tr>
+<tr><td><span class="sw" style="background:#111111"></span></td><td>21845,100,17</td><td>17,17,17</td><td>111111</td><td>216</td><td>1.4587</td></tr>
+<tr><td><span class="sw" style="background:#121212"></span></td><td>21845,100,18</td><td>18,18,18</td><td>121212</td><td>224</td><td>1.5103</td></tr>
+<tr><td><span class="sw" style="background:#131313"></span></td><td>21845,100,19</td><td>19,19,19</td><td>131313</td><td>232</td><td>1.5619</td></tr>
+<tr><td><span class="sw" style="background:#141414"></span></td><td>21845,100,20</td><td>20,20,20</td><td>141414</td><td>240</td><td>1.6135</td></tr>
+<tr><td><span class="sw" style="background:#151515"></span></td><td>21845,100,21</td><td>21,21,21</td><td>151515</td><td>247</td><td>1.6652</td></tr>
+<tr><td><span class="sw" style="background:#161616"></span></td><td>21845,100,22</td><td>22,22,22</td><td>161616</td><td>255</td><td>1.7168</td></tr>
+<tr><td><span class="sw" style="background:#171717"></span></td><td>21845,100,23</td><td>23,23,23</td><td>171717</td><td>263</td><td>1.7684</td></tr>
+<tr><td><span class="sw" style="background:#181818"></span></td><td>21845,100,24</td><td>24,24,24</td><td>181818</td><td>270</td><td>1.8200</td></tr>
+<tr><td><span class="sw" style="background:#191919"></span></td><td>21845,100,25</td><td>25,25,25</td><td>191919</td><td>278</td><td>1.8716</td></tr>
+<tr><td><span class="sw" style="background:#1A1A1A"></span></td><td>21845,100,26</td><td>26,26,26</td><td>1A1A1A</td><td>286</td><td>1.9233</td></tr>
+<tr><td><span class="sw" style="background:#1B1B1B"></span></td><td>21845,100,27</td><td>27,27,27</td><td>1B1B1B</td><td>293</td><td>1.9749</td></tr>
+<tr><td><span class="sw" style="background:#1C1C1C"></span></td><td>21845,100,28</td><td>28,28,28</td><td>1C1C1C</td><td>300</td><td>2.0265</td></tr>
+<tr><td><span class="sw" style="background:#1D1D1D"></span></td><td>21845,100,29</td><td>29,29,29</td><td>1D1D1D</td><td>309</td><td>2.0781</td></tr>
+<tr><td><span class="sw" style="background:#1E1E1E"></span></td><td>21845,100,30</td><td>30,30,30</td><td>1E1E1E</td><td>316</td><td>2.1298</td></tr>
+<tr><td><span class="sw" style="background:#1F1F1F"></span></td><td>21845,100,31</td><td>31,31,31</td><td>1F1F1F</td><td>324</td><td>2.1814</td></tr>
+<tr><td><span class="sw" style="background:#202020"></span></td><td>21845,100,32</td><td>32,32,32</td><td>202020</td><td>332</td><td>2.2330</td></tr>
+<tr><td><span class="sw" style="background:#212121"></span></td><td>21845,100,33</td><td>33,33,33</td><td>212121</td><td>340</td><td>2.2846</td></tr>
+<tr><td><span class="sw" style="background:#222222"></span></td><td>21845,100,34</td><td>34,34,34</td><td>222222</td><td>347</td><td>2.3362</td></tr>
+<tr><td><span class="sw" style="background:#232323"></span></td><td>21845,100,35</td><td>35,35,35</td><td>232323</td><td>355</td><td>2.3879</td></tr>
+<tr><td><span class="sw" style="background:#242424"></span></td><td>21845,100,36</td><td>36,36,36</td><td>242424</td><td>363</td><td>2.4395</td></tr>
+<tr><td><span class="sw" style="background:#252525"></span></td><td>21845,100,37</td><td>37,37,37</td><td>252525</td><td>370</td><td>2.4911</td></tr>
+<tr><td><span class="sw" style="background:#262626"></span></td><td>21845,100,38</td><td>38,38,38</td><td>262626</td><td>378</td><td>2.5427</td></tr>
+<tr><td><span class="sw" style="background:#272727"></span></td><td>21845,100,39</td><td>39,39,39</td><td>272727</td><td>386</td><td>2.5944</td></tr>
+<tr><td><span class="sw" style="background:#282828"></span></td><td>21845,100,40</td><td>40,40,40</td><td>282828</td><td>393</td><td>2.6460</td></tr>
+<tr><td><span class="sw" style="background:#292929"></span></td><td>21845,100,41</td><td>41,41,41</td><td>292929</td><td>401</td><td>2.6976</td></tr>
+<tr><td><span class="sw" style="background:#2A2A2A"></span></td><td>21845,100,42</td><td>42,42,42</td><td>2A2A2A</td><td>409</td><td>2.7492</td></tr>
+<tr><td><span class="sw" style="background:#2B2B2B"></span></td><td>21845,100,43</td><td>43,43,43</td><td>2B2B2B</td><td>417</td><td>2.8008</td></tr>
+<tr><td><span class="sw" style="background:#2C2C2C"></span></td><td>21845,100,44</td><td>44,44,44</td><td>2C2C2C</td><td>424</td><td>2.8525</td></tr>
+<tr><td><span class="sw" style="background:#2D2D2D"></span></td><td>21845,100,45</td><td>45,45,45</td><td>2D2D2D</td><td>432</td><td>2.9041</td></tr>
+<tr><td><span class="sw" style="background:#2E2E2E"></span></td><td>21845,100,46</td><td>46,46,46</td><td>2E2E2E</td><td>440</td><td>2.9557</td></tr>
+<tr><td><span class="sw" style="background:#2F2F2F"></span></td><td>21845,100,47</td><td>47,47,47</td><td>2F2F2F</td><td>447</td><td>3.0073</td></tr>
+<tr><td><span class="sw" style="background:#303030"></span></td><td>21845,100,48</td><td>48,48,48</td><td>303030</td><td>455</td><td>3.0590</td></tr>
+<tr><td><span class="sw" style="background:#313131"></span></td><td>21845,100,49</td><td>49,49,49</td><td>313131</td><td>463</td><td>3.1106</td></tr>
+<tr><td><span class="sw" style="background:#323232"></span></td><td>21845,100,50</td><td>50,50,50</td><td>323232</td><td>470</td><td>3.1622</td></tr>
+<tr><td><span class="sw" style="background:#333333"></span></td><td>21845,100,51</td><td>51,51,51</td><td>333333</td><td>478</td><td>3.2138</td></tr>
+<tr><td><span class="sw" style="background:#343434"></span></td><td>21845,100,52</td><td>52,52,52</td><td>343434</td><td>486</td><td>3.2654</td></tr>
+<tr><td><span class="sw" style="background:#353535"></span></td><td>21845,100,53</td><td>53,53,53</td><td>353535</td><td>494</td><td>3.3171</td></tr>
+<tr><td><span class="sw" style="background:#363636"></span></td><td>21845,100,54</td><td>54,54,54</td><td>363636</td><td>502</td><td>3.3687</td></tr>
+<tr><td><span class="sw" style="background:#373737"></span></td><td>21845,100,55</td><td>55,55,55</td><td>373737</td><td>509</td><td>3.4203</td></tr>
+<tr><td><span class="sw" style="background:#383838"></span></td><td>21845,100,56</td><td>56,56,56</td><td>383838</td><td>517</td><td>3.4719</td></tr>
+<tr><td><span class="sw" style="background:#393939"></span></td><td>21845,100,57</td><td>57,57,57</td><td>393939</td><td>525</td><td>3.5236</td></tr>
+<tr><td><span class="sw" style="background:#3A3A3A"></span></td><td>21845,100,58</td><td>58,58,58</td><td>3A3A3A</td><td>533</td><td>3.5752</td></tr>
+<tr><td><span class="sw" style="background:#3B3B3B"></span></td><td>21845,100,59</td><td>59,59,59</td><td>3B3B3B</td><td>540</td><td>3.6268</td></tr>
+<tr><td><span class="sw" style="background:#3C3C3C"></span></td><td>21845,100,60</td><td>60,60,60</td><td>3C3C3C</td><td>548</td><td>3.6784</td></tr>
+<tr><td><span class="sw" style="background:#3D3D3D"></span></td><td>21845,100,61</td><td>61,61,61</td><td>3D3D3D</td><td>556</td><td>3.7300</td></tr>
+<tr><td><span class="sw" style="background:#3E3E3E"></span></td><td>21845,100,62</td><td>62,62,62</td><td>3E3E3E</td><td>564</td><td>3.7817</td></tr>
+<tr><td><span class="sw" style="background:#3F3F3F"></span></td><td>21845,100,63</td><td>63,63,63</td><td>3F3F3F</td><td>572</td><td>3.8333</td></tr>
+<tr><td><span class="sw" style="background:#404040"></span></td><td>21845,100,64</td><td>64,64,64</td><td>404040</td><td>580</td><td>3.8849</td></tr>
+<tr><td><span class="sw" style="background:#414141"></span></td><td>21845,100,65</td><td>65,65,65</td><td>414141</td><td>588</td><td>3.9365</td></tr>
+<tr><td><span class="sw" style="background:#424242"></span></td><td>21845,100,66</td><td>66,66,66</td><td>424242</td><td>595</td><td>3.9882</td></tr>
+<tr><td><span class="sw" style="background:#434343"></span></td><td>21845,100,67</td><td>67,67,67</td><td>434343</td><td>603</td><td>4.0398</td></tr>
+<tr><td><span class="sw" style="background:#444444"></span></td><td>21845,100,68</td><td>68,68,68</td><td>444444</td><td>611</td><td>4.0914</td></tr>
+<tr><td><span class="sw" style="background:#454545"></span></td><td>21845,100,69</td><td>69,69,69</td><td>454545</td><td>619</td><td>4.1430</td></tr>
+<tr><td><span class="sw" style="background:#464646"></span></td><td>21845,100,70</td><td>70,70,70</td><td>464646</td><td>615</td><td>4.1946</td></tr>
+<tr><td><span class="sw" style="background:#474747"></span></td><td>21845,100,71</td><td>71,71,71</td><td>474747</td><td>635</td><td>4.2463</td></tr>
+<tr><td><span class="sw" style="background:#484848"></span></td><td>21845,100,72</td><td>72,72,72</td><td>484848</td><td>643</td><td>4.2979</td></tr>
+<tr><td><span class="sw" style="background:#494949"></span></td><td>21845,100,73</td><td>73,73,73</td><td>494949</td><td>650</td><td>4.3495</td></tr>
+<tr><td><span class="sw" style="background:#4A4A4A"></span></td><td>21845,100,74</td><td>74,74,74</td><td>4A4A4A</td><td>658</td><td>4.4011</td></tr>
+<tr><td><span class="sw" style="background:#4B4B4B"></span></td><td>21845,100,75</td><td>75,75,75</td><td>4B4B4B</td><td>666</td><td>4.4528</td></tr>
+<tr><td><span class="sw" style="background:#4C4C4C"></span></td><td>21845,100,76</td><td>76,76,76</td><td>4C4C4C</td><td>674</td><td>4.5044</td></tr>
+<tr><td><span class="sw" style="background:#4D4D4D"></span></td><td>21845,100,77</td><td>77,77,77</td><td>4D4D4D</td><td>682</td><td>4.5560</td></tr>
+<tr><td><span class="sw" style="background:#4E4E4E"></span></td><td>21845,100,78</td><td>78,78,78</td><td>4E4E4E</td><td>690</td><td>4.6076</td></tr>
+<tr><td><span class="sw" style="background:#4F4F4F"></span></td><td>21845,100,79</td><td>79,79,79</td><td>4F4F4F</td><td>698</td><td>4.6592</td></tr>
+<tr><td><span class="sw" style="background:#505050"></span></td><td>21845,100,80</td><td>80,80,80</td><td>505050</td><td>700</td><td>4.7109</td></tr>
+<tr><td><span class="sw" style="background:#515151"></span></td><td>21845,100,81</td><td>81,81,81</td><td>515151</td><td>706</td><td>4.7625</td></tr>
+<tr><td><span class="sw" style="background:#525252"></span></td><td>21845,100,82</td><td>82,82,82</td><td>525252</td><td>713</td><td>4.8141</td></tr>
+<tr><td><span class="sw" style="background:#535353"></span></td><td>21845,100,83</td><td>83,83,83</td><td>535353</td><td>722</td><td>4.8657</td></tr>
+<tr><td><span class="sw" style="background:#545454"></span></td><td>21845,100,84</td><td>84,84,84</td><td>545454</td><td>729</td><td>4.9174</td></tr>
+<tr><td><span class="sw" style="background:#555555"></span></td><td>21845,100,85</td><td>85,85,85</td><td>555555</td><td>737</td><td>4.9690</td></tr>
+<tr><td><span class="sw" style="background:#565656"></span></td><td>21845,100,86</td><td>86,86,86</td><td>565656</td><td>745</td><td>5.0206</td></tr>
+<tr><td><span class="sw" style="background:#575757"></span></td><td>21845,100,87</td><td>87,87,87</td><td>575757</td><td>753</td><td>5.0722</td></tr>
+<tr><td><span class="sw" style="background:#585858"></span></td><td>21845,100,88</td><td>88,88,88</td><td>585858</td><td>760</td><td>5.1239</td></tr>
+<tr><td><span class="sw" style="background:#595959"></span></td><td>21845,100,89</td><td>89,89,89</td><td>595959</td><td>768</td><td>5.1755</td></tr>
+<tr><td><span class="sw" style="background:#5A5A5A"></span></td><td>21845,100,90</td><td>90,90,90</td><td>5A5A5A</td><td>776</td><td>5.2271</td></tr>
+<tr><td><span class="sw" style="background:#5B5B5B"></span></td><td>21845,100,91</td><td>91,91,91</td><td>5B5B5B</td><td>784</td><td>5.2787</td></tr>
+<tr><td><span class="sw" style="background:#5C5C5C"></span></td><td>21845,100,92</td><td>92,92,92</td><td>5C5C5C</td><td>791</td><td>5.3303</td></tr>
+<tr><td><span class="sw" style="background:#5D5D5D"></span></td><td>21845,100,93</td><td>93,93,93</td><td>5D5D5D</td><td>799</td><td>5.3820</td></tr>
+<tr><td><span class="sw" style="background:#5E5E5E"></span></td><td>21845,100,94</td><td>94,94,94</td><td>5E5E5E</td><td>800</td><td>5.4336</td></tr>
+<tr><td><span class="sw" style="background:#5F5F5F"></span></td><td>21845,100,95</td><td>95,95,95</td><td>5F5F5F</td><td>806</td><td>5.4852</td></tr>
+<tr><td><span class="sw" style="background:#606060"></span></td><td>21845,100,96</td><td>96,96,96</td><td>606060</td><td>811</td><td>5.5368</td></tr>
+<tr><td><span class="sw" style="background:#616161"></span></td><td>21845,100,97</td><td>97,97,97</td><td>616161</td><td>821</td><td>5.5885</td></tr>
+<tr><td><span class="sw" style="background:#626262"></span></td><td>21845,100,98</td><td>98,98,98</td><td>626262</td><td>829</td><td>5.6401</td></tr>
+<tr><td><span class="sw" style="background:#636363"></span></td><td>21845,100,99</td><td>99,99,99</td><td>636363</td><td>832</td><td>5.6917</td></tr>
+<tr><td><span class="sw" style="background:#646464"></span></td><td>21845,100,100</td><td>100,100,100</td><td>646464</td><td>841</td><td>5.7433</td></tr>
+<tr><td><span class="sw" style="background:#656565"></span></td><td>21845,100,101</td><td>101,101,101</td><td>656565</td><td>849</td><td>5.7949</td></tr>
+<tr><td><span class="sw" style="background:#666666"></span></td><td>21845,100,102</td><td>102,102,102</td><td>666666</td><td>855</td><td>5.8466</td></tr>
+<tr><td><span class="sw" style="background:#676767"></span></td><td>21845,100,103</td><td>103,103,103</td><td>676767</td><td>860</td><td>5.8982</td></tr>
+<tr><td><span class="sw" style="background:#686868"></span></td><td>21845,100,104</td><td>104,104,104</td><td>686868</td><td>864</td><td>5.9498</td></tr>
+<tr><td><span class="sw" style="background:#696969"></span></td><td>21845,100,105</td><td>105,105,105</td><td>696969</td><td>874</td><td>6.0014</td></tr>
+<tr><td><span class="sw" style="background:#6A6A6A"></span></td><td>21845,100,106</td><td>106,106,106</td><td>6A6A6A</td><td>877</td><td>6.0531</td></tr>
+<tr><td><span class="sw" style="background:#6B6B6B"></span></td><td>21845,100,107</td><td>107,107,107</td><td>6B6B6B</td><td>884</td><td>6.1047</td></tr>
+<tr><td><span class="sw" style="background:#6C6C6C"></span></td><td>21845,100,108</td><td>108,108,108</td><td>6C6C6C</td><td></td><td>6.1563</td></tr>
+<tr><td><span class="sw" style="background:#6D6D6D"></span></td><td>21845,100,109</td><td>109,109,109</td><td>6D6D6D</td><td></td><td>6.2079</td></tr>
+<tr><td><span class="sw" style="background:#6E6E6E"></span></td><td>21845,100,110</td><td>110,110,110</td><td>6E6E6E</td><td>905</td><td>6.2595</td></tr>
+<tr><td><span class="sw" style="background:#6F6F6F"></span></td><td>21845,100,111</td><td>111,111,111</td><td>6F6F6F</td><td></td><td>6.3112</td></tr>
+<tr><td><span class="sw" style="background:#707070"></span></td><td>21845,100,112</td><td>112,112,112</td><td>707070</td><td></td><td>6.3628</td></tr>
+<tr><td><span class="sw" style="background:#717171"></span></td><td>21845,100,113</td><td>113,113,113</td><td>717171</td><td></td><td>6.4144</td></tr>
+<tr><td><span class="sw" style="background:#727272"></span></td><td>21845,100,114</td><td>114,114,114</td><td>727272</td><td></td><td>6.4660</td></tr>
+<tr><td><span class="sw" style="background:#737373"></span></td><td>21845,100,115</td><td>115,115,115</td><td>737373</td><td>927</td><td>6.5177</td></tr>
+<tr><td><span class="sw" style="background:#747474"></span></td><td>21845,100,116</td><td>116,116,116</td><td>747474</td><td></td><td>6.5693</td></tr>
+<tr><td><span class="sw" style="background:#757575"></span></td><td>21845,100,117</td><td>117,117,117</td><td>757575</td><td></td><td>6.6209</td></tr>
+<tr><td><span class="sw" style="background:#767676"></span></td><td>21845,100,118</td><td>118,118,118</td><td>767676</td><td></td><td>6.6725</td></tr>
+<tr><td><span class="sw" style="background:#777777"></span></td><td>21845,100,119</td><td>119,119,119</td><td>777777</td><td></td><td>6.7241</td></tr>
+<tr><td><span class="sw" style="background:#787878"></span></td><td>21845,100,120</td><td>120,120,120</td><td>787878</td><td>940</td><td>6.7758</td></tr>
+<tr><td><span class="sw" style="background:#797979"></span></td><td>21845,100,121</td><td>121,121,121</td><td>797979</td><td></td><td>6.8274</td></tr>
+<tr><td><span class="sw" style="background:#7A7A7A"></span></td><td>21845,100,122</td><td>122,122,122</td><td>7A7A7A</td><td></td><td>6.8790</td></tr>
+<tr><td><span class="sw" style="background:#7B7B7B"></span></td><td>21845,100,123</td><td>123,123,123</td><td>7B7B7B</td><td></td><td>6.9306</td></tr>
+<tr><td><span class="sw" style="background:#7C7C7C"></span></td><td>21845,100,124</td><td>124,124,124</td><td>7C7C7C</td><td></td><td>6.9823</td></tr>
+<tr><td><span class="sw" style="background:#7D7D7D"></span></td><td>21845,100,125</td><td>125,125,125</td><td>7D7D7D</td><td>952</td><td>7.0339</td></tr>
+<tr><td><span class="sw" style="background:#7E7E7E"></span></td><td>21845,100,126</td><td>126,126,126</td><td>7E7E7E</td><td></td><td>7.0855</td></tr>
+<tr><td><span class="sw" style="background:#7F7F7F"></span></td><td>21845,100,127</td><td>127,127,127</td><td>7F7F7F</td><td></td><td>7.1371</td></tr>
+<tr><td><span class="sw" style="background:#808080"></span></td><td>21845,100,128</td><td>128,128,128</td><td>808080</td><td></td><td>7.1887</td></tr>
+<tr><td><span class="sw" style="background:#818181"></span></td><td>21845,100,129</td><td>129,129,129</td><td>818181</td><td></td><td>7.2404</td></tr>
+<tr><td><span class="sw" style="background:#828282"></span></td><td>21845,100,130</td><td>130,130,130</td><td>828282</td><td>961</td><td>7.2920</td></tr>
+<tr><td><span class="sw" style="background:#838383"></span></td><td>21845,100,131</td><td>131,131,131</td><td>838383</td><td></td><td>7.3436</td></tr>
+<tr><td><span class="sw" style="background:#848484"></span></td><td>21845,100,132</td><td>132,132,132</td><td>848484</td><td></td><td>7.3952</td></tr>
+<tr><td><span class="sw" style="background:#858585"></span></td><td>21845,100,133</td><td>133,133,133</td><td>858585</td><td></td><td>7.4469</td></tr>
+<tr><td><span class="sw" style="background:#868686"></span></td><td>21845,100,134</td><td>134,134,134</td><td>868686</td><td></td><td>7.4985</td></tr>
+<tr><td><span class="sw" style="background:#878787"></span></td><td>21845,100,135</td><td>135,135,135</td><td>878787</td><td>970</td><td>7.5501</td></tr>
+<tr><td><span class="sw" style="background:#888888"></span></td><td>21845,100,136</td><td>136,136,136</td><td>888888</td><td></td><td>7.6017</td></tr>
+<tr><td><span class="sw" style="background:#898989"></span></td><td>21845,100,137</td><td>137,137,137</td><td>898989</td><td></td><td>7.6533</td></tr>
+<tr><td><span class="sw" style="background:#8A8A8A"></span></td><td>21845,100,138</td><td>138,138,138</td><td>8A8A8A</td><td></td><td>7.7050</td></tr>
+<tr><td><span class="sw" style="background:#8B8B8B"></span></td><td>21845,100,139</td><td>139,139,139</td><td>8B8B8B</td><td></td><td>7.7566</td></tr>
+<tr><td><span class="sw" style="background:#8C8C8C"></span></td><td>21845,100,140</td><td>140,140,140</td><td>8C8C8C</td><td>975</td><td>7.8082</td></tr>
+<tr><td><span class="sw" style="background:#8D8D8D"></span></td><td>21845,100,141</td><td>141,141,141</td><td>8D8D8D</td><td></td><td>7.8598</td></tr>
+<tr><td><span class="sw" style="background:#8E8E8E"></span></td><td>21845,100,142</td><td>142,142,142</td><td>8E8E8E</td><td></td><td>7.9115</td></tr>
+<tr><td><span class="sw" style="background:#8F8F8F"></span></td><td>21845,100,143</td><td>143,143,143</td><td>8F8F8F</td><td></td><td>7.9631</td></tr>
+<tr><td><span class="sw" style="background:#909090"></span></td><td>21845,100,144</td><td>144,144,144</td><td>909090</td><td></td><td>8.0147</td></tr>
+<tr><td><span class="sw" style="background:#919191"></span></td><td>21845,100,145</td><td>145,145,145</td><td>919191</td><td>982</td><td>8.0663</td></tr>
+<tr><td><span class="sw" style="background:#929292"></span></td><td>21845,100,146</td><td>146,146,146</td><td>929292</td><td></td><td>8.1179</td></tr>
+<tr><td><span class="sw" style="background:#939393"></span></td><td>21845,100,147</td><td>147,147,147</td><td>939393</td><td></td><td>8.1696</td></tr>
+<tr><td><span class="sw" style="background:#949494"></span></td><td>21845,100,148</td><td>148,148,148</td><td>949494</td><td></td><td>8.2212</td></tr>
+<tr><td><span class="sw" style="background:#959595"></span></td><td>21845,100,149</td><td>149,149,149</td><td>959595</td><td></td><td>8.2728</td></tr>
+<tr><td><span class="sw" style="background:#969696"></span></td><td>21845,100,150</td><td>150,150,150</td><td>969696</td><td>988</td><td>8.3244</td></tr>
+<tr><td><span class="sw" style="background:#979797"></span></td><td>21845,100,151</td><td>151,151,151</td><td>979797</td><td></td><td>8.3761</td></tr>
+<tr><td><span class="sw" style="background:#989898"></span></td><td>21845,100,152</td><td>152,152,152</td><td>989898</td><td></td><td>8.4277</td></tr>
+<tr><td><span class="sw" style="background:#999999"></span></td><td>21845,100,153</td><td>153,153,153</td><td>999999</td><td></td><td>8.4793</td></tr>
+<tr><td><span class="sw" style="background:#9A9A9A"></span></td><td>21845,100,154</td><td>154,154,154</td><td>9A9A9A</td><td></td><td>8.5309</td></tr>
+<tr><td><span class="sw" style="background:#9B9B9B"></span></td><td>21845,100,155</td><td>155,155,155</td><td>9B9B9B</td><td>993</td><td>8.5826</td></tr>
+<tr><td><span class="sw" style="background:#9C9C9C"></span></td><td>21845,100,156</td><td>156,156,156</td><td>9C9C9C</td><td></td><td>8.6342</td></tr>
+<tr><td><span class="sw" style="background:#9D9D9D"></span></td><td>21845,100,157</td><td>157,157,157</td><td>9D9D9D</td><td></td><td>8.6858</td></tr>
+<tr><td><span class="sw" style="background:#9E9E9E"></span></td><td>21845,100,158</td><td>158,158,158</td><td>9E9E9E</td><td></td><td>8.7374</td></tr>
+<tr><td><span class="sw" style="background:#9F9F9F"></span></td><td>21845,100,159</td><td>159,159,159</td><td>9F9F9F</td><td></td><td>8.7890</td></tr>
+<tr><td><span class="sw" style="background:#A0A0A0"></span></td><td>21845,100,160</td><td>160,160,160</td><td>A0A0A0</td><td>998</td><td>8.8407</td></tr>
+<tr><td><span class="sw" style="background:#A1A1A1"></span></td><td>21845,100,161</td><td>161,161,161</td><td>A1A1A1</td><td></td><td>8.8923</td></tr>
+<tr><td><span class="sw" style="background:#A2A2A2"></span></td><td>21845,100,162</td><td>162,162,162</td><td>A2A2A2</td><td></td><td>8.9439</td></tr>
+<tr><td><span class="sw" style="background:#A3A3A3"></span></td><td>21845,100,163</td><td>163,163,163</td><td>A3A3A3</td><td></td><td>8.9955</td></tr>
+<tr><td><span class="sw" style="background:#A4A4A4"></span></td><td>21845,100,164</td><td>164,164,164</td><td>A4A4A4</td><td></td><td>9.0472</td></tr>
+<tr><td><span class="sw" style="background:#A5A5A5"></span></td><td>21845,100,165</td><td>165,165,165</td><td>A5A5A5</td><td>1003</td><td>9.0988</td></tr>
+<tr><td><span class="sw" style="background:#A6A6A6"></span></td><td>21845,100,166</td><td>166,166,166</td><td>A6A6A6</td><td></td><td>9.1504</td></tr>
+<tr><td><span class="sw" style="background:#A7A7A7"></span></td><td>21845,100,167</td><td>167,167,167</td><td>A7A7A7</td><td></td><td>9.2020</td></tr>
+<tr><td><span class="sw" style="background:#A8A8A8"></span></td><td>21845,100,168</td><td>168,168,168</td><td>A8A8A8</td><td></td><td>9.2536</td></tr>
+<tr><td><span class="sw" style="background:#A9A9A9"></span></td><td>21845,100,169</td><td>169,169,169</td><td>A9A9A9</td><td></td><td>9.3053</td></tr>
+<tr><td><span class="sw" style="background:#AAAAAA"></span></td><td>21845,100,170</td><td>170,170,170</td><td>AAAAAA</td><td>1008</td><td>9.3569</td></tr>
+<tr><td><span class="sw" style="background:#ABABAB"></span></td><td>21845,100,171</td><td>171,171,171</td><td>ABABAB</td><td></td><td>9.4085</td></tr>
+<tr><td><span class="sw" style="background:#ACACAC"></span></td><td>21845,100,172</td><td>172,172,172</td><td>ACACAC</td><td></td><td>9.4601</td></tr>
+<tr><td><span class="sw" style="background:#ADADAD"></span></td><td>21845,100,173</td><td>173,173,173</td><td>ADADAD</td><td></td><td>9.5118</td></tr>
+<tr><td><span class="sw" style="background:#AEAEAE"></span></td><td>21845,100,174</td><td>174,174,174</td><td>AEAEAE</td><td></td><td>9.5634</td></tr>
+<tr><td><span class="sw" style="background:#AFAFAF"></span></td><td>21845,100,175</td><td>175,175,175</td><td>AFAFAF</td><td>1012</td><td>9.6150</td></tr>
+<tr><td><span class="sw" style="background:#B0B0B0"></span></td><td>21845,100,176</td><td>176,176,176</td><td>B0B0B0</td><td></td><td>9.6666</td></tr>
+<tr><td><span class="sw" style="background:#B1B1B1"></span></td><td>21845,100,177</td><td>177,177,177</td><td>B1B1B1</td><td></td><td>9.7182</td></tr>
+<tr><td><span class="sw" style="background:#B2B2B2"></span></td><td>21845,100,178</td><td>178,178,178</td><td>B2B2B2</td><td></td><td>9.7699</td></tr>
+<tr><td><span class="sw" style="background:#B3B3B3"></span></td><td>21845,100,179</td><td>179,179,179</td><td>B3B3B3</td><td></td><td>9.8215</td></tr>
+<tr><td><span class="sw" style="background:#B4B4B4"></span></td><td>21845,100,180</td><td>180,180,180</td><td>B4B4B4</td><td>1016</td><td>9.8731</td></tr>
+<tr><td><span class="sw" style="background:#B5B5B5"></span></td><td>21845,100,181</td><td>181,181,181</td><td>B5B5B5</td><td></td><td>9.9247</td></tr>
+<tr><td><span class="sw" style="background:#B6B6B6"></span></td><td>21845,100,182</td><td>182,182,182</td><td>B6B6B6</td><td></td><td>9.9764</td></tr>
+<tr><td><span class="sw" style="background:#B7B7B7"></span></td><td>21845,100,183</td><td>183,183,183</td><td>B7B7B7</td><td></td><td>10.0280</td></tr>
+<tr><td><span class="sw" style="background:#B8B8B8"></span></td><td>21845,100,184</td><td>184,184,184</td><td>B8B8B8</td><td></td><td>10.0796</td></tr>
+<tr><td><span class="sw" style="background:#B9B9B9"></span></td><td>21845,100,185</td><td>185,185,185</td><td>B9B9B9</td><td>1020</td><td>10.1312</td></tr>
+<tr><td><span class="sw" style="background:#BABABA"></span></td><td>21845,100,186</td><td>186,186,186</td><td>BABABA</td><td></td><td>10.1828</td></tr>
+<tr><td><span class="sw" style="background:#BBBBBB"></span></td><td>21845,100,187</td><td>187,187,187</td><td>BBBBBB</td><td></td><td>10.2345</td></tr>
+<tr><td><span class="sw" style="background:#BCBCBC"></span></td><td>21845,100,188</td><td>188,188,188</td><td>BCBCBC</td><td></td><td>10.2861</td></tr>
+<tr><td><span class="sw" style="background:#BDBDBD"></span></td><td>21845,100,189</td><td>189,189,189</td><td>BDBDBD</td><td></td><td>10.3377</td></tr>
+<tr><td><span class="sw" style="background:#BEBEBE"></span></td><td>21845,100,190</td><td>190,190,190</td><td>BEBEBE</td><td>1023</td><td>10.3893</td></tr>
+<tr><td><span class="sw" style="background:#BFBFBF"></span></td><td>21845,100,191</td><td>191,191,191</td><td>BFBFBF</td><td></td><td>10.4410</td></tr>
+<tr><td><span class="sw" style="background:#C0C0C0"></span></td><td>21845,100,192</td><td>192,192,192</td><td>C0C0C0</td><td></td><td>10.4926</td></tr>
+<tr><td><span class="sw" style="background:#C1C1C1"></span></td><td>21845,100,193</td><td>193,193,193</td><td>C1C1C1</td><td></td><td>10.5442</td></tr>
+<tr><td><span class="sw" style="background:#C2C2C2"></span></td><td>21845,100,194</td><td>194,194,194</td><td>C2C2C2</td><td></td><td>10.5958</td></tr>
+<tr><td><span class="sw" style="background:#C3C3C3"></span></td><td>21845,100,195</td><td>195,195,195</td><td>C3C3C3</td><td>1027</td><td>10.6474</td></tr>
+<tr><td><span class="sw" style="background:#C4C4C4"></span></td><td>21845,100,196</td><td>196,196,196</td><td>C4C4C4</td><td></td><td>10.6991</td></tr>
+<tr><td><span class="sw" style="background:#C5C5C5"></span></td><td>21845,100,197</td><td>197,197,197</td><td>C5C5C5</td><td></td><td>10.7507</td></tr>
+<tr><td><span class="sw" style="background:#C6C6C6"></span></td><td>21845,100,198</td><td>198,198,198</td><td>C6C6C6</td><td></td><td>10.8023</td></tr>
+<tr><td><span class="sw" style="background:#C7C7C7"></span></td><td>21845,100,199</td><td>199,199,199</td><td>C7C7C7</td><td></td><td>10.8539</td></tr>
+<tr><td><span class="sw" style="background:#C8C8C8"></span></td><td>21845,100,200</td><td>200,200,200</td><td>C8C8C8</td><td>1031</td><td>10.9056</td></tr>
+<tr><td><span class="sw" style="background:#C9C9C9"></span></td><td>21845,100,201</td><td>201,201,201</td><td>C9C9C9</td><td></td><td>10.9572</td></tr>
+<tr><td><span class="sw" style="background:#CACACA"></span></td><td>21845,100,202</td><td>202,202,202</td><td>CACACA</td><td></td><td>11.0088</td></tr>
+<tr><td><span class="sw" style="background:#CBCBCB"></span></td><td>21845,100,203</td><td>203,203,203</td><td>CBCBCB</td><td></td><td>11.0604</td></tr>
+<tr><td><span class="sw" style="background:#CCCCCC"></span></td><td>21845,100,204</td><td>204,204,204</td><td>CCCCCC</td><td></td><td>11.1120</td></tr>
+<tr><td><span class="sw" style="background:#CDCDCD"></span></td><td>21845,100,205</td><td>205,205,205</td><td>CDCDCD</td><td>1034</td><td>11.1637</td></tr>
+<tr><td><span class="sw" style="background:#CECECE"></span></td><td>21845,100,206</td><td>206,206,206</td><td>CECECE</td><td></td><td>11.2153</td></tr>
+<tr><td><span class="sw" style="background:#CFCFCF"></span></td><td>21845,100,207</td><td>207,207,207</td><td>CFCFCF</td><td></td><td>11.2669</td></tr>
+<tr><td><span class="sw" style="background:#D0D0D0"></span></td><td>21845,100,208</td><td>208,208,208</td><td>D0D0D0</td><td></td><td>11.3185</td></tr>
+<tr><td><span class="sw" style="background:#D1D1D1"></span></td><td>21845,100,209</td><td>209,209,209</td><td>D1D1D1</td><td></td><td>11.3702</td></tr>
+<tr><td><span class="sw" style="background:#D2D2D2"></span></td><td>21845,100,210</td><td>210,210,210</td><td>D2D2D2</td><td>1037</td><td>11.4218</td></tr>
+<tr><td><span class="sw" style="background:#D3D3D3"></span></td><td>21845,100,211</td><td>211,211,211</td><td>D3D3D3</td><td></td><td>11.4734</td></tr>
+<tr><td><span class="sw" style="background:#D4D4D4"></span></td><td>21845,100,212</td><td>212,212,212</td><td>D4D4D4</td><td></td><td>11.5250</td></tr>
+<tr><td><span class="sw" style="background:#D5D5D5"></span></td><td>21845,100,213</td><td>213,213,213</td><td>D5D5D5</td><td></td><td>11.5766</td></tr>
+<tr><td><span class="sw" style="background:#D6D6D6"></span></td><td>21845,100,214</td><td>214,214,214</td><td>D6D6D6</td><td></td><td>11.6283</td></tr>
+<tr><td><span class="sw" style="background:#D7D7D7"></span></td><td>21845,100,215</td><td>215,215,215</td><td>D7D7D7</td><td>1041</td><td>11.6799</td></tr>
+<tr><td><span class="sw" style="background:#D8D8D8"></span></td><td>21845,100,216</td><td>216,216,216</td><td>D8D8D8</td><td></td><td>11.7315</td></tr>
+<tr><td><span class="sw" style="background:#D9D9D9"></span></td><td>21845,100,217</td><td>217,217,217</td><td>D9D9D9</td><td></td><td>11.7831</td></tr>
+<tr><td><span class="sw" style="background:#DADADA"></span></td><td>21845,100,218</td><td>218,218,218</td><td>DADADA</td><td></td><td>11.8348</td></tr>
+<tr><td><span class="sw" style="background:#DBDBDB"></span></td><td>21845,100,219</td><td>219,219,219</td><td>DBDBDB</td><td></td><td>11.8864</td></tr>
+<tr><td><span class="sw" style="background:#DCDCDC"></span></td><td>21845,100,220</td><td>220,220,220</td><td>DCDCDC</td><td>1044</td><td>11.9380</td></tr>
+<tr><td><span class="sw" style="background:#DDDDDD"></span></td><td>21845,100,221</td><td>221,221,221</td><td>DDDDDD</td><td></td><td>11.9896</td></tr>
+<tr><td><span class="sw" style="background:#DEDEDE"></span></td><td>21845,100,222</td><td>222,222,222</td><td>DEDEDE</td><td></td><td>12.0413</td></tr>
+<tr><td><span class="sw" style="background:#DFDFDF"></span></td><td>21845,100,223</td><td>223,223,223</td><td>DFDFDF</td><td></td><td>12.0929</td></tr>
+<tr><td><span class="sw" style="background:#E0E0E0"></span></td><td>21845,100,224</td><td>224,224,224</td><td>E0E0E0</td><td></td><td>12.1445</td></tr>
+<tr><td><span class="sw" style="background:#E1E1E1"></span></td><td>21845,100,225</td><td>225,225,225</td><td>E1E1E1</td><td>1047</td><td>12.1961</td></tr>
+<tr><td><span class="sw" style="background:#E2E2E2"></span></td><td>21845,100,226</td><td>226,226,226</td><td>E2E2E2</td><td></td><td>12.2477</td></tr>
+<tr><td><span class="sw" style="background:#E3E3E3"></span></td><td>21845,100,227</td><td>227,227,227</td><td>E3E3E3</td><td></td><td>12.2994</td></tr>
+<tr><td><span class="sw" style="background:#E4E4E4"></span></td><td>21845,100,228</td><td>228,228,228</td><td>E4E4E4</td><td></td><td>12.3510</td></tr>
+<tr><td><span class="sw" style="background:#E5E5E5"></span></td><td>21845,100,229</td><td>229,229,229</td><td>E5E5E5</td><td></td><td>12.4026</td></tr>
+<tr><td><span class="sw" style="background:#E6E6E6"></span></td><td>21845,100,230</td><td>230,230,230</td><td>E6E6E6</td><td>1050</td><td>12.4542</td></tr>
+<tr><td><span class="sw" style="background:#E7E7E7"></span></td><td>21845,100,231</td><td>231,231,231</td><td>E7E7E7</td><td></td><td>12.5059</td></tr>
+<tr><td><span class="sw" style="background:#E8E8E8"></span></td><td>21845,100,232</td><td>232,232,232</td><td>E8E8E8</td><td></td><td>12.5575</td></tr>
+<tr><td><span class="sw" style="background:#E9E9E9"></span></td><td>21845,100,233</td><td>233,233,233</td><td>E9E9E9</td><td></td><td>12.6091</td></tr>
+<tr><td><span class="sw" style="background:#EAEAEA"></span></td><td>21845,100,234</td><td>234,234,234</td><td>EAEAEA</td><td></td><td>12.6607</td></tr>
+<tr><td><span class="sw" style="background:#EBEBEB"></span></td><td>21845,100,235</td><td>235,235,235</td><td>EBEBEB</td><td>1053</td><td>12.7123</td></tr>
+<tr><td><span class="sw" style="background:#ECECEC"></span></td><td>21845,100,236</td><td>236,236,236</td><td>ECECEC</td><td></td><td>12.7640</td></tr>
+<tr><td><span class="sw" style="background:#EDEDED"></span></td><td>21845,100,237</td><td>237,237,237</td><td>EDEDED</td><td></td><td>12.8156</td></tr>
+<tr><td><span class="sw" style="background:#EEEEEE"></span></td><td>21845,100,238</td><td>238,238,238</td><td>EEEEEE</td><td></td><td>12.8672</td></tr>
+<tr><td><span class="sw" style="background:#EFEFEF"></span></td><td>21845,100,239</td><td>239,239,239</td><td>EFEFEF</td><td></td><td>12.9188</td></tr>
+<tr><td><span class="sw" style="background:#F0F0F0"></span></td><td>21845,100,240</td><td>240,240,240</td><td>F0F0F0</td><td>1056</td><td>12.9705</td></tr>
+<tr><td><span class="sw" style="background:#F1F1F1"></span></td><td>21845,100,241</td><td>241,241,241</td><td>F1F1F1</td><td></td><td>13.0221</td></tr>
+<tr><td><span class="sw" style="background:#F2F2F2"></span></td><td>21845,100,242</td><td>242,242,242</td><td>F2F2F2</td><td></td><td>13.0737</td></tr>
+<tr><td><span class="sw" style="background:#F3F3F3"></span></td><td>21845,100,243</td><td>243,243,243</td><td>F3F3F3</td><td></td><td>13.1253</td></tr>
+<tr><td><span class="sw" style="background:#F4F4F4"></span></td><td>21845,100,244</td><td>244,244,244</td><td>F4F4F4</td><td></td><td>13.1769</td></tr>
+<tr><td><span class="sw" style="background:#F5F5F5"></span></td><td>21845,100,245</td><td>245,245,245</td><td>F5F5F5</td><td>1058</td><td>13.2286</td></tr>
+<tr><td><span class="sw" style="background:#F6F6F6"></span></td><td>21845,100,246</td><td>246,246,246</td><td>F6F6F6</td><td></td><td>13.2802</td></tr>
+<tr><td><span class="sw" style="background:#F7F7F7"></span></td><td>21845,100,247</td><td>247,247,247</td><td>F7F7F7</td><td></td><td>13.3318</td></tr>
+<tr><td><span class="sw" style="background:#F8F8F8"></span></td><td>21845,100,248</td><td>248,248,248</td><td>F8F8F8</td><td></td><td>13.3834</td></tr>
+<tr><td><span class="sw" style="background:#F9F9F9"></span></td><td>21845,100,249</td><td>249,249,249</td><td>F9F9F9</td><td></td><td>13.4351</td></tr>
+<tr><td><span class="sw" style="background:#FAFAFA"></span></td><td>21845,100,250</td><td>250,250,250</td><td>FAFAFA</td><td>1061</td><td>13.4867</td></tr>
+<tr><td><span class="sw" style="background:#FBFBFB"></span></td><td>21845,100,251</td><td>251,251,251</td><td>FBFBFB</td><td></td><td>13.5383</td></tr>
+<tr><td><span class="sw" style="background:#FCFCFC"></span></td><td>21845,100,252</td><td>252,252,252</td><td>FCFCFC</td><td></td><td>13.5899</td></tr>
+<tr><td><span class="sw" style="background:#FDFDFD"></span></td><td>21845,100,253</td><td>253,253,253</td><td>FDFDFD</td><td></td><td>13.6415</td></tr>
+<tr><td><span class="sw" style="background:#FEFEFE"></span></td><td>21845,100,254</td><td>254,254,254</td><td>FEFEFE</td><td></td><td>13.6932</td></tr>
+<tr><td><span class="sw" style="background:#FFFFFF"></span></td><td>21845,100,255</td><td>255,255,255</td><td>FFFFFF</td><td></td><td>13.7448</td></tr>
+</tbody></table></div>
+</details></div><div class="block b-text"><div class="text"><p class="source"><a href="https://github.com/alorman/sk6805-1515-info">Source, data and code on GitHub</a></p></div></div><div class="block b-code"><div class="code"><svg viewBox="0 0 489.59 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><title>footer ending</title><line style="fill:none;stroke:#000;stroke-width:3px" x2="476.09" y1="7.5" y2="7.5"></line><circle style="fill:none;stroke:#000;stroke-width:3px;stroke-linejoin:bevel" cx="482.09" cy="7.5" r="6"></circle></svg></div></div></div></div>
+</main>
+<!-- Same TEMPORARY note as the stylesheet above. -->
+<script src="https://alorman.github.io/dev-site/assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
